@@ -1,6 +1,6 @@
 /* Offline support for the St Lucia Trip app.
    Bump CACHE_VERSION after any change so installed phones pick it up. */
-const CACHE_VERSION = 'stlucia-v4';
+const CACHE_VERSION = 'stlucia-v5';
 const ASSETS = [
   './',
   './index.html',
@@ -15,7 +15,7 @@ const ASSETS = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_VERSION).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting())
+    caches.open(CACHE_VERSION).then((cache) => cache.addAll(ASSETS.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())
   );
 });
 
