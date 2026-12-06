@@ -1,6 +1,6 @@
 /* Offline support for the St Lucia Trip app.
    Bump CACHE_VERSION after any change so installed phones pick it up. */
-const CACHE_VERSION = 'stlucia-v3';
+const CACHE_VERSION = 'stlucia-v4';
 const ASSETS = [
   './',
   './index.html',
@@ -41,7 +41,7 @@ self.addEventListener('fetch', (event) => {
       const cached = isPage
         ? (await cache.match(req, { ignoreSearch: true })) || (await cache.match('./index.html'))
         : await cache.match(req);
-      const network = fetch(req)
+      const network = fetch(req, { cache: 'no-cache' })
         .then((res) => {
           if (res && res.ok) cache.put(isPage ? './index.html' : req, res.clone());
           return res;
