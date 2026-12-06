@@ -1,6 +1,6 @@
 /* Offline support for the St Lucia Trip app.
    Bump CACHE_VERSION after any change so installed phones pick it up. */
-const CACHE_VERSION = 'stlucia-v2';
+const CACHE_VERSION = 'stlucia-v3';
 const ASSETS = [
   './',
   './index.html',
