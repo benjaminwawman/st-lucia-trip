@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>St Lucia Trip</title>
-<meta name="description" content="Checklists, travel-day plan, packing list and key info for St Lucia, 14 to 23 December 2026. Works offline.">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#64CCF5">
+<meta name="description" content="Countdown, live weather, checklists, travel-day plan, shared packing lists, hotel and island guide for St Lucia, 14 to 23 December 2026. Works offline.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="St Lucia">
@@ -17,774 +17,1130 @@
 <link rel="preload" href="fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Jost";src:url("fonts/jost-latin-wght-normal.woff2") format("woff2");font-weight:300 900;font-style:normal;font-display:swap}
-
-/* Palette from the St Lucia flag: cerulean, gold, black, white. */
 :root{
-  --sea:#64CCF5;--sea-ink:#0D6A93;--gold:#FCD116;--peak:#000;
-  --ink:#0B2E40;--ink-2:#4B6979;--paper:#fff;--foam:#EEF8FC;--line:#D3E7F0;--alert:#B3261E;
-  --display:"Jost","Futura","Avenir Next",system-ui,sans-serif;
-  --text:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --tabbar:58px;--safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px);
+  --bg:#ffffff; --soft:#f4f6f8; --line:#e3e8ec; --ink:#0f1d26; --muted:#5d6d78; --faint:#8b98a1;
+  --accent:#0a76a0; --accent-ink:#ffffff; --accent-soft:#e7f3f9; --gold:#f2b705; --gold-soft:#fff6d9;
+  --ok:#17845a; --ok-soft:#e5f5ee; --danger:#c0362c; --danger-soft:#fdecea;
+  --r:16px; --tab-h:64px;
+  color-scheme:light;
 }
-@media (prefers-color-scheme:dark){
-  :root{--sea-ink:#86D6F7;--ink:#E7F4FA;--ink-2:#9CBACA;--paper:#0E2A3A;--foam:#071D29;--line:#1E4458;--alert:#FF8A80}
-}
-*,*::before,*::after{box-sizing:border-box}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;background:var(--foam);color:var(--ink);font:400 16px/1.5 var(--text);-webkit-font-smoothing:antialiased;padding-bottom:calc(var(--tabbar) + var(--safe-b) + 28px);-webkit-tap-highlight-color:transparent;overflow-x:clip}
-a{color:var(--sea-ink);text-underline-offset:2px}
-button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
-.wrap{max-width:640px;margin:0 auto;padding:0 20px}
-h1,h2,h3{font-family:var(--display);margin:0;line-height:1.1}
-h2{font-weight:700;font-size:24px;letter-spacing:-.005em}
-h3{font-weight:700;font-size:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Jost",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(var(--tab-h) + env(safe-area-inset-bottom) + 8px);overflow-x:hidden}
+a{color:var(--accent);text-underline-offset:2px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+h1,h2,h3{line-height:1.2;margin:0}
+h1{font-size:30px;font-weight:600;letter-spacing:-.01em}
+h2{font-size:21px;font-weight:600}
+h3{font-size:17px;font-weight:600}
 p{margin:0}
-.muted{color:var(--ink-2)}
-.section{padding-top:30px}
-.lede{margin-top:6px;color:var(--ink-2)}
+.muted{color:var(--muted)}
+.meta{color:var(--muted);font-size:14px;margin-top:6px}
+.visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* Today: poster hero */
-.hero{background:var(--sea);color:#000;padding-top:var(--safe-t);overflow:hidden}
-.hero .wrap{padding-top:26px}
-.hero h1{font-weight:800;font-size:46px;letter-spacing:-.015em}
-.count{font:800 100px/.86 var(--display);letter-spacing:-.035em;margin:22px 0 0;font-variant-numeric:tabular-nums}
-.count .unit{font-size:36px;font-weight:700;letter-spacing:0;margin-left:10px}
-.count.word{font-size:60px;line-height:.95;letter-spacing:-.02em}
-.count-sub{margin-top:10px;font-weight:600;font-size:17px}
-.scene{display:block;width:100%;max-width:640px;height:auto;margin:6px auto 0}
-.scene .pk,.scene .sun{transform-box:fill-box;transform-origin:bottom}
-@media (prefers-reduced-motion:no-preference){
-  .scene.rise .pk{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
-  .scene.rise .pk2{animation-delay:.1s}
-  .scene.rise .sun{animation:sunrise 1.3s cubic-bezier(.2,.7,.2,1) .15s both}
-}
-@keyframes rise{from{transform:translateY(30px)}to{transform:none}}
-@keyframes sunrise{from{transform:translateY(46px);opacity:0}to{transform:none;opacity:1}}
+/* top bar */
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:52px;gap:12px}
+.topbar .ttl{font-weight:600;font-size:18px}
+.topbar .ttl{opacity:0;transition:opacity .15s}
+.scrolled .topbar .ttl{opacity:1}
+.home .topbar{position:fixed;left:0;right:0;background:transparent;border-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+.home.scrolled .topbar{background:rgba(255,255,255,.94);border-color:var(--line);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px)}
+.money-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-weight:600;font-size:14px;color:var(--ink);box-shadow:0 1px 2px rgba(15,29,38,.06)}
+.money-btn svg{width:16px;height:16px}
 
-.clocks{display:flex;gap:32px;padding-top:18px}
-.clock b{display:block;font:700 30px/1 var(--display);font-variant-numeric:tabular-nums}
-.clock span{font-size:13px;color:var(--ink-2)}
-
-.note{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--paper);border:1px solid var(--line)}
-.note.gold{border:2px solid var(--gold)}
-.note p+p,.note p+.btn{margin-top:8px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:999px;background:#000;color:#fff;font-weight:700}
-.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
-.btn-row{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
-@media (prefers-color-scheme:dark){.btn{background:var(--gold);color:#000}.btn.ghost{background:transparent;color:var(--ink)}}
-
-/* Task rows */
-.list{list-style:none;margin:12px 0 0;padding:0;background:var(--paper);border-radius:16px;border:1px solid var(--line)}
-.item{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-top:1px solid var(--line)}
-.item:first-child{border-top:0}
-.tick{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--ink-2);display:grid;place-items:center;margin-top:-1px;transition:background-color .15s,border-color .15s}
-.tick svg{width:16px;height:16px;opacity:0;transition:opacity .15s}
-.done .tick{background:var(--gold);border-color:var(--gold)}
-.done .tick svg{opacity:1}
-.body{flex:1;min-width:0}
-.t{display:block;width:100%;font-weight:600;line-height:1.35;padding:3px 0}
-.t .chev{display:inline-block;width:14px;height:14px;margin-left:6px;vertical-align:-1px;color:var(--ink-2);transition:transform .2s}
-.t[aria-expanded="true"] .chev{transform:rotate(180deg)}
-.done .t{color:var(--ink-2);text-decoration:line-through;text-decoration-thickness:1.5px}
-.d{margin:6px 0 2px;color:var(--ink-2);font-size:15px}
-.when{display:block;font-size:13px;color:var(--ink-2);margin-top:2px}
-.when.late{color:var(--alert)}
-.empty{padding:18px 16px;color:var(--ink-2)}
-
-/* Page header for the other tabs */
-.page-h{padding:calc(var(--safe-t) + 24px) 0 4px}
-.page-h h1{font-weight:800;font-size:40px;letter-spacing:-.015em}
-.meta{margin-top:6px;color:var(--ink-2)}
-.bar{height:8px;border-radius:99px;background:var(--line);margin-top:12px;overflow:hidden}
-.bar span{display:block;height:100%;background:var(--gold);border-radius:99px;transition:width .3s}
-
-/* Checklist groups */
-.group{margin-top:20px}
-.g-head{position:sticky;top:0;z-index:2;background:var(--foam);display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:12px;width:100%;padding:10px 0 4px}
-.g-day{font:700 21px/1.15 var(--display);margin-right:8px}
-.g-title{color:var(--ink-2)}
-.g-r{display:flex;align-items:center;gap:8px}
-.g-count{font-size:14px;color:var(--ink-2);font-variant-numeric:tabular-nums}
-.nw{white-space:nowrap}
-.pill{font:700 12px/1 var(--text);background:var(--gold);color:#000;border-radius:99px;padding:4px 8px;align-self:center}
-.g-done{padding:6px 0 0;color:var(--ink-2);font-size:15px}
-
-/* Travel day timeline */
-.seg{display:flex;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:4px;margin-top:16px}
-.seg button{flex:1;min-height:54px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2}
-.seg b{font-weight:700}
-.seg span{font-size:13px;color:var(--ink-2)}
-.seg [aria-pressed="true"]{background:var(--sea);color:#000}
-.seg [aria-pressed="true"] span{color:#000}
-.zone{margin:26px 0 10px;font:700 18px/1.2 var(--display)}
-.zone span{display:block;font:400 14px/1.4 var(--text);color:var(--ink-2);margin-top:2px}
-.tl{list-style:none;margin:0;padding:0}
-.step{display:grid;grid-template-columns:56px 30px 1fr;gap:0 12px;padding-bottom:20px}
-.step .time{font:700 18px/30px var(--display);text-align:right;font-variant-numeric:tabular-nums}
-.step .rail{position:relative;display:flex;justify-content:center}
-.step .rail::after{content:"";position:absolute;top:34px;bottom:-18px;width:2px;background:var(--line)}
-.step:last-child .rail::after{display:none}
-.step .tick{margin-top:0;position:relative;z-index:1;background:var(--foam)}
-.step.done .tick{background:var(--gold)}
-.step .t{font-size:17px;padding-top:2px}
-.step .d{margin-top:2px}
-.step.next .time{color:var(--sea-ink)}
-.step.next .tick{box-shadow:0 0 0 5px rgba(252,209,22,.45)}
-.nextpill{margin-left:8px;vertical-align:2px}
-
-/* Packing */
-.chips{display:flex;gap:8px;overflow-x:auto;padding:16px 20px 4px;margin:0 -20px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex:none;min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--paper);font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:6px}
-.chip small{font-weight:500;opacity:.75;font-variant-numeric:tabular-nums}
-.chip[aria-pressed="true"]{background:#000;color:#fff;border-color:#000}
-@media (prefers-color-scheme:dark){.chip[aria-pressed="true"]{background:var(--gold);color:#000;border-color:var(--gold)}}
-.list-note{margin-top:14px;color:var(--ink-2);font-size:15px}
-
-/* Info */
-.rows{margin:12px 0 0;background:var(--paper);border:1px solid var(--line);border-radius:16px}
-.row{padding:13px 16px;border-top:1px solid var(--line)}
-.row:first-child{border-top:0}
-.row dt{font-weight:700}
-.row dd{margin:2px 0 0;color:var(--ink-2)}
-.fields{margin-top:12px;background:var(--paper);border:1px solid var(--line);border-radius:16px}
-.field{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;padding:12px 16px;border-top:1px solid var(--line)}
-.field:first-child{border-top:0}
-.field label{grid-column:1/-1;font-size:13px;color:var(--ink-2)}
-.field input{font:600 17px/1.3 var(--text);color:var(--ink);background:transparent;border:0;border-bottom:1.5px dashed var(--line);padding:6px 0;min-width:0;width:100%;border-radius:0}
-.field input:focus{outline:none;border-bottom-color:var(--sea-ink)}
-.copy{font-size:15px;font-weight:700;color:var(--sea-ink);min-height:40px;padding:0 4px}
-.copy[disabled]{opacity:.35;cursor:default}
-.calls{margin-top:12px;background:var(--paper);border:1px solid var(--line);border-radius:16px}
-.call{display:flex;align-items:center;gap:14px;padding:12px 16px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
-.call:first-child{border-top:0}
-.call .ic{flex:none;width:38px;height:38px;border-radius:50%;background:var(--sea);display:grid;place-items:center;color:#000}
-.call.sos .ic{background:var(--gold)}
-.call .ic svg{width:18px;height:18px}
-.call b{display:block;font-weight:600;line-height:1.3}
-.call span span{display:block;color:var(--ink-2);font-size:14px}
-.call .num{color:var(--sea-ink);font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
-
-/* Flight stubs */
-.stub{background:var(--paper);border:1px solid var(--line);border-radius:16px;margin-top:12px;overflow:hidden}
-.stub-top{display:flex;justify-content:space-between;gap:12px;padding:12px 16px 0;font-weight:600}
-.stub-top b{font-family:var(--display);font-weight:700}
-.stub-route{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:6px 16px 12px}
-.stub-route b{display:block;font:800 36px/1 var(--display);letter-spacing:-.01em}
-.stub-route span{font-variant-numeric:tabular-nums;color:var(--ink-2);font-weight:600}
-.stub-route .r{text-align:right}
-.stub-route svg{width:100%;height:22px;color:var(--ink-2)}
-.stub-foot{position:relative;border-top:2px dashed var(--line);padding:10px 16px 12px;font-size:14px;color:var(--ink-2)}
-.stub-foot::before,.stub-foot::after{content:"";position:absolute;top:-11px;width:20px;height:20px;border-radius:50%;background:var(--foam);border:1px solid var(--line)}
-.stub-foot::before{left:-11px}
-.stub-foot::after{right:-11px}
-
-/* Money */
-.conv{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:12px}
-.cv{display:flex;align-items:center;gap:10px;min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:4px 16px}
-.cv label{flex:none;font:700 18px/1 var(--display);width:46px}
-.cv input{flex:1;min-width:0;width:100%;font:700 28px/1.2 var(--display);border:0;background:transparent;color:var(--ink);padding:8px 0;font-variant-numeric:tabular-nums}
-.cv input:focus{outline:none}
-.cv:focus-within{border-color:var(--sea-ink)}
-.rate{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:10px;color:var(--ink-2);font-size:15px}
-.rate input{width:76px;font:600 16px var(--text);padding:6px 8px;border:1.5px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
-
-/* Excursion */
-.feature{background:var(--paper);border:2px solid var(--gold);border-radius:18px;padding:16px;margin-top:12px}
-.price{font:800 32px/1 var(--display);margin:12px 0 4px}
-.feature ul,.plain{margin:10px 0 0;padding-left:20px}
-.feature li,.plain li{margin-top:4px}
-.sources{margin:10px 0 0;padding-left:20px;font-size:15px}
-.sources li{margin-top:4px}
-
-/* Tab bar */
-.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:center;background:var(--paper);border-top:1px solid var(--line);padding:0 4px var(--safe-b)}
-.tabbar button{flex:1;max-width:128px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:var(--tabbar);font-size:11px;font-weight:600;color:var(--ink-2);position:relative}
+/* tab bar */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.96);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabbar .in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);height:var(--tab-h)}
+.tabbar button{border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:500;color:var(--faint)}
 .tabbar svg{width:24px;height:24px}
-.tabbar [aria-current="page"]{color:var(--ink)}
-.tabbar [aria-current="page"]::before{content:"";position:absolute;top:0;left:30%;right:30%;height:3px;border-radius:0 0 3px 3px;background:var(--gold)}
-.toast{position:fixed;left:50%;bottom:calc(var(--tabbar) + var(--safe-b) + 14px);transform:translateX(-50%);background:#000;color:#fff;padding:10px 16px;border-radius:99px;font-weight:600;font-size:15px;z-index:30;opacity:0;pointer-events:none;transition:opacity .2s}
+.tabbar button[aria-current="page"]{color:var(--accent)}
+
+/* hero */
+.hero{position:relative;height:min(62vh,440px);min-height:330px;overflow:hidden;background:#cfe6f2}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,0) 34%,rgba(0,0,0,0) 55%,rgba(0,0,0,.45) 100%)}
+.hero .cap{position:absolute;left:0;right:0;bottom:64px;z-index:1;color:#fff}
+.hero .cap h1{font-size:40px;font-weight:600;text-shadow:0 1px 12px rgba(0,0,0,.25)}
+.hero .cap p{font-size:16px;opacity:.95;text-shadow:0 1px 8px rgba(0,0,0,.3)}
+.credit{position:absolute;right:8px;bottom:6px;z-index:1;font-size:10px;color:rgba(255,255,255,.75)}
+.countcard{position:relative;z-index:2;margin:-44px auto 0;background:#fff;border-radius:20px;box-shadow:0 8px 30px rgba(15,29,38,.12);padding:16px}
+.countcard .lbl{font-size:13px;color:var(--muted);text-align:center}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.cd div{background:var(--soft);border-radius:12px;padding:10px 4px;text-align:center}
+.cd b{display:block;font-size:30px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
+.cd span{font-size:12px;color:var(--muted)}
+.cd-word{text-align:center;font-size:28px;font-weight:600;margin-top:4px}
+.cd-sub{text-align:center;color:var(--muted);font-size:14px;margin-top:6px}
+
+/* sections and cards */
+.section{margin-top:28px}
+.section > h2{margin-bottom:12px}
+.section-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.card + .card{margin-top:12px}
+.soft{background:var(--soft);border:0}
+.note{border-radius:var(--r);padding:14px 16px;background:var(--accent-soft);font-size:15px}
+.note.gold{background:var(--gold-soft)}
+.note.warn{background:var(--danger-soft)}
+.note + .note{margin-top:10px}
+.note .btn{margin-top:10px}
+.page-h{padding:18px 0 4px}
+.lede{color:var(--muted);margin-top:4px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;background:var(--accent);color:var(--accent-ink);border-radius:12px;padding:11px 16px;font-weight:600;font-size:15px;text-decoration:none;min-height:44px}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.small{padding:7px 12px;min-height:36px;font-size:14px}
+.btn:disabled{opacity:.45}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+
+.seg{display:flex;background:var(--soft);border-radius:12px;padding:4px;gap:4px;margin-top:14px}
+.seg button{flex:1;border:0;background:none;border-radius:9px;padding:8px 6px;font-weight:500;font-size:15px;color:var(--muted);line-height:1.2}
+.seg button small{display:block;font-size:12px;font-weight:400}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(15,29,38,.12)}
+
+.bar{height:6px;background:var(--soft);border-radius:999px;overflow:hidden;margin-top:10px}
+.bar span{display:block;height:100%;background:var(--accent);border-radius:999px}
+
+/* weather */
+.wx-now{display:flex;align-items:center;gap:14px}
+.wx-now .ic{width:52px;height:52px;flex:none;color:var(--accent)}
+.wx-now .t{font-size:38px;font-weight:600;line-height:1}
+.wx-now .d{color:var(--muted);font-size:14px}
+.wx-days{display:flex;gap:8px;overflow-x:auto;margin:14px -16px 0;padding:0 16px 4px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.wx-days::-webkit-scrollbar{display:none}
+.wx-day{flex:none;width:76px;scroll-snap-align:start;background:var(--soft);border-radius:12px;padding:10px 6px;text-align:center;font-size:13px}
+.wx-day.today{outline:2px solid var(--accent);outline-offset:-2px}
+.wx-day b{display:block;font-size:13px;font-weight:600}
+.wx-day .ic{width:28px;height:28px;margin:6px auto 4px;color:var(--accent);display:block}
+.wx-day .hi{font-weight:600;font-size:15px}
+.wx-day .lo{color:var(--muted)}
+.wx-day .rain{display:block;color:var(--accent);font-size:12px;margin-top:2px}
+.wx-day.na{color:var(--faint)}
+.wx-foot{font-size:12px;color:var(--faint);margin-top:8px}
+
+.clocks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.clock{background:var(--soft);border-radius:var(--r);padding:12px 14px}
+.clock b{display:block;font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
+.clock span{font-size:13px;color:var(--muted)}
+
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;border:1px solid var(--line);background:#fff;border-radius:var(--r);padding:14px;min-height:92px;color:var(--ink);text-decoration:none}
+.tile svg{width:24px;height:24px;color:var(--accent)}
+.tile b{font-weight:600;font-size:15px}
+.tile span{font-size:13px;color:var(--muted);line-height:1.3}
+
+/* checklist items */
+.list{list-style:none;margin:0;padding:0}
+.item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.tick{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid #c3cdd4;background:#fff;display:grid;place-items:center;padding:0;margin-top:1px}
+.tick svg{width:16px;height:16px;opacity:0}
+.item.done .tick,.step.done .tick{background:var(--ok);border-color:var(--ok)}
+.item.done .tick svg,.step.done .tick svg{opacity:1}
+.item .body{flex:1;min-width:0}
+.item .t{display:block;width:100%;text-align:left;border:0;background:none;padding:0;font-weight:500;font-size:16px;line-height:1.35}
+.item.done .t{color:var(--faint);text-decoration:line-through;text-decoration-color:#b9c3ca}
+.item .d{color:var(--muted);font-size:14.5px;margin-top:6px}
+.chev{width:16px;height:16px;vertical-align:-3px;margin-left:4px;color:var(--faint);transition:transform .15s}
+[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.nw{white-space:nowrap}
+.when{display:inline-block;font-size:12px;color:var(--muted);margin-top:4px}
+.when.late{color:var(--danger)}
+.del{flex:none;border:0;background:var(--danger-soft);color:var(--danger);border-radius:8px;width:32px;height:32px;display:grid;place-items:center;padding:0}
+.del svg{width:16px;height:16px}
+.tag{display:inline-block;font-size:11px;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.tag.key{color:#8a5a00;background:var(--gold-soft)}
+.empty{color:var(--muted);padding:12px 0}
+
+.group{margin-top:18px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.g-head{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;border:0;background:var(--soft);padding:12px 14px;text-align:left}
+.g-day{display:block;font-size:13px;color:var(--muted)}
+.g-title{display:block;font-weight:600}
+.g-r{display:flex;align-items:center;gap:8px;flex:none}
+.g-count{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.pill{font-size:11px;font-weight:600;background:var(--accent);color:#fff;border-radius:999px;padding:2px 8px}
+.group .list{padding:0 14px}
+.g-done{padding:10px 14px;color:var(--muted);font-size:14px}
+
+/* packing */
+.pk-sec{margin-top:22px}
+.pk-sec h3{display:flex;justify-content:space-between;align-items:baseline}
+.pk-sec h3 small{font-weight:400;color:var(--muted);font-size:13px}
+.add{display:flex;gap:8px;margin-top:10px}
+.add input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px;background:#fff}
+.add input:focus,.field input:focus,.cv input:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:transparent}
+.sync{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.sync i{width:8px;height:8px;border-radius:50%;background:#b9c3ca;display:inline-block}
+.sync.live i{background:var(--ok)}
+.sync.off i{background:var(--gold)}
+
+/* travel timeline */
+.zone{font-size:17px;margin:26px 0 6px}
+.zone span{display:block;font-size:13px;font-weight:400;color:var(--muted)}
+.tl{list-style:none;margin:0;padding:0}
+.step{display:grid;grid-template-columns:58px 28px 1fr;gap:10px;padding:10px 0;position:relative}
+.step::before{content:"";position:absolute;left:81px;top:44px;bottom:-6px;width:2px;background:var(--line)}
+.step:last-child::before{display:none}
+.step .time{font-weight:600;font-variant-numeric:tabular-nums;padding-top:3px;font-size:16px}
+.step .time small{display:block;font-weight:400;font-size:11px;color:var(--muted)}
+.step .body .t{border:0;background:none;padding:0;text-align:left;font-weight:600;font-size:16px;line-height:1.35}
+.step .d{color:var(--muted);font-size:14.5px;margin-top:4px}
+.step.done .t{color:var(--faint)}
+.step.next{background:var(--accent-soft);border-radius:12px;margin:0 -8px;padding:10px 8px}
+.step.next::before{left:89px}
+
+/* rows / info */
+.rows{margin:0}
+.row{padding:12px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row dt{font-weight:600}
+.row dd{margin:4px 0 0;color:var(--muted);font-size:15px}
+.jump{display:flex;gap:8px;overflow-x:auto;margin:14px -16px 0;padding:0 16px 2px;scrollbar-width:none}
+.jump::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-size:14px;font-weight:500;white-space:nowrap}
+.fields{display:grid;gap:12px}
+.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+.field .ctl{display:flex;gap:8px}
+.field input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px;background:#fff;letter-spacing:.02em}
+.who{font-weight:600;margin:18px 0 8px;font-size:15px}
+.calls{display:grid;gap:8px}
+.call{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;text-decoration:none;color:var(--ink)}
+.call .ic{flex:none;width:40px;height:40px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center}
+.call .ic svg{width:20px;height:20px}
+.call b{display:block;font-weight:600}
+.call .num{display:block;color:var(--accent);font-weight:500}
+.call small{display:block;color:var(--muted);font-size:13px}
+.call.sos .ic{background:var(--danger-soft);color:var(--danger)}
+.call.sos .num{color:var(--danger)}
+
+/* excursions */
+.exc{border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.exc + .exc{margin-top:12px}
+.exc.feature{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.exc .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.exc .facts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.exc .facts span{font-size:13px;background:var(--soft);border-radius:8px;padding:3px 8px;color:var(--muted)}
+.exc p{margin-top:8px;color:var(--muted);font-size:15px}
+.exc ul{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:15px}
+.star{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 10px;font-size:13px;font-weight:600;display:inline-flex;gap:5px;align-items:center;color:var(--muted)}
+.star svg{width:15px;height:15px}
+.star[aria-pressed="true"]{background:var(--gold-soft);border-color:var(--gold);color:#7a5200}
+.ev{display:grid;grid-template-columns:62px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ev:last-child{border-bottom:0}
+.ev .date{background:var(--soft);border-radius:12px;text-align:center;padding:8px 4px;font-size:12px;color:var(--muted);line-height:1.2;align-self:start}
+.ev .date b{display:block;font-size:20px;color:var(--ink)}
+.ev h3{font-size:16px}
+.ev p{color:var(--muted);font-size:14.5px;margin-top:4px}
+.plain{margin:0;padding-left:18px;color:var(--muted)}
+.plain li{margin:6px 0}
+.plain b{color:var(--ink);font-weight:600}
+
+/* money sheet */
+.sheet-bg{position:fixed;inset:0;z-index:50;background:rgba(15,29,38,.35);display:none}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:51;background:#fff;border-radius:22px 22px 0 0;padding:10px 16px calc(20px + env(safe-area-inset-bottom));max-width:640px;margin:0 auto;display:none;box-shadow:0 -10px 40px rgba(15,29,38,.15)}
+.sheet.open,.sheet-bg.open{display:block}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 12px}
+.sheet .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.x{border:0;background:var(--soft);border-radius:50%;width:34px;height:34px;display:grid;place-items:center;padding:0}
+.x svg{width:16px;height:16px}
+.conv{display:grid;gap:10px}
+.cv{display:flex;align-items:center;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.cv label{width:64px;flex:none;text-align:center;font-weight:600;color:var(--muted);background:var(--soft);align-self:stretch;display:grid;place-items:center}
+.cv input{flex:1;min-width:0;border:0;padding:14px 12px;font-size:24px;font-weight:600;background:#fff;font-variant-numeric:tabular-nums}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.rate{font-size:13px;color:var(--muted);margin-top:12px}
+.rate input{width:64px;border:1px solid var(--line);border-radius:8px;padding:3px 6px;font-size:14px;margin:0 4px}
+
+.toast{position:fixed;left:50%;bottom:calc(var(--tab-h) + env(safe-area-inset-bottom) + 16px);transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s;max-width:calc(100% - 32px)}
 .toast.show{opacity:1}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+.foot{color:var(--faint);font-size:12px;margin:28px 0 8px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
+<header class="topbar"><div class="wrap"><span class="ttl" id="ttl">St Lucia</span>
+  <button type="button" class="money-btn" data-money aria-label="Open the money converter">£ ⇄ $</button>
+</div></header>
 <main id="view"></main>
-<nav class="tabbar" aria-label="App sections">
-  <button type="button" data-tab="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg><span>Today</span></button>
-  <button type="button" data-tab="checklist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M8 12.3l2.7 2.7L16.2 9.5"/></svg><span>Checklist</span></button>
-  <button type="button" data-tab="travel"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.5 15.8v-1.9l-8-5V3.6a1.5 1.5 0 0 0-3 0v5.3l-8 5v1.9l8-2.5v5l-2 1.5V21l3.5-1 3.5 1v-1.2l-2-1.5v-5z"/></svg><span>Travel day</span></button>
+<nav class="tabbar" aria-label="Sections"><div class="in">
+  <button type="button" data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></button>
+  <button type="button" data-tab="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8.5 9l1.5 1.5L13 7.5M8.5 15l1.5 1.5 3-3"/></svg><span>Plan</span></button>
   <button type="button" data-tab="packing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7" width="17" height="13.5" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M8.5 11v5.5M15.5 11v5.5"/></svg><span>Packing</span></button>
-  <button type="button" data-tab="info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/></svg><span>Info</span></button>
-</nav>
+  <button type="button" data-tab="explore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Explore</span></button>
+  <button type="button" data-tab="info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 7.6v.1"/></svg><span>Info</span></button>
+</div></nav>
+
+<div class="sheet-bg" id="sheet-bg" data-close-money></div>
+<section class="sheet" id="money" role="dialog" aria-modal="true" aria-labelledby="money-h">
+  <div class="grab"></div>
+  <div class="hd"><h2 id="money-h">Money converter</h2><button type="button" class="x" data-close-money aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="conv">
+    <div class="cv"><label for="cv-xcd">EC$</label><input id="cv-xcd" data-cv="xcd" inputmode="decimal" autocomplete="off"></div>
+    <div class="cv"><label for="cv-usd">US$</label><input id="cv-usd" data-cv="usd" inputmode="decimal" autocomplete="off"></div>
+    <div class="cv"><label for="cv-gbp">£</label><input id="cv-gbp" data-cv="gbp" inputmode="decimal" autocomplete="off"></div>
+  </div>
+  <div class="quick" aria-label="Common EC$ amounts">
+    <button type="button" class="chip" data-quick="10">EC$10</button><button type="button" class="chip" data-quick="20">EC$20</button><button type="button" class="chip" data-quick="50">EC$50</button><button type="button" class="chip" data-quick="100">EC$100</button><button type="button" class="chip" data-quick="200">EC$200</button>
+  </div>
+  <p class="rate"><label for="cv-rate">£1 =</label><input id="cv-rate" data-rate inputmode="decimal">US$ <span id="rate-note"></span>. EC$2.70 = US$1 is fixed.</p>
+</section>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (function () {
 'use strict';
 
-/* ================= DATA =================
-   Keep item ids unchanged: ticks saved on phones are stored against them. */
+/* ================= SETTINGS =================
+   SYNC_DB: the Firebase Realtime Database URL. Empty = sharing is off and
+   everything is saved on each phone only. The trip code that unlocks the shared
+   data is typed into each phone and never stored in this public code. */
+var SYNC_DB = '';
 
+/* ================= DATA =================
+   Keep item ids unchanged: ticks are stored against them. */
 var T = {
-  depart:   Date.parse('2026-12-14T12:15:00Z'), // BA2159X leaves Gatwick 12:15 (UK, GMT)
+  depart:   Date.parse('2026-12-14T12:15:00Z'), // BA2159X leaves Gatwick 12:15 UK time
   landUVF:  Date.parse('2026-12-14T21:20:00Z'), // lands Hewanorra 17:20 St Lucia time
   leaveUVF: Date.parse('2026-12-22T23:20:00Z'), // BA2158X leaves Hewanorra 19:20 St Lucia time
-  landLGW:  Date.parse('2026-12-23T07:35:00Z')  // lands Gatwick 07:35 (UK)
+  landLGW:  Date.parse('2026-12-23T07:35:00Z')  // lands Gatwick 07:35 UK time
 };
+var TRIP_DAYS = ['2026-12-14','2026-12-15','2026-12-16','2026-12-17','2026-12-18','2026-12-19','2026-12-20','2026-12-21','2026-12-22'];
+var WX = { lat: 14.045, lon: -60.975 }; // Choc Bay
 var SLU_TZ = 'America/St_Lucia', UK_TZ = 'Europe/London';
-var SUN_TEL = '<a href="tel:+14842028086">+1 484 202 8086</a>';
 var EXT = ' target="_blank" rel="noopener"';
+var SUN_TEL = '<a href="tel:+14842028086">+1 484 202 8086</a>';
+var HOTEL_TEL = '+17584573700';
 
 var CHECK = [
   { id: 'g1', date: '2026-12-06', day: 'Sun 6 Dec', title: 'Check the essentials', items: [
-    { id: 'pass', t: 'Check both passports', d: 'Each must expire after you leave St Lucia on 22 December, be undamaged, and match the names on your booking exactly. Any problem: apply for an <a href="https://www.gov.uk/get-a-passport-urgently"' + EXT + '>urgent passport</a> first thing Monday, as appointments go quickly.' },
-    { id: 'otb', t: 'Save your On the Beach confirmation to both phones and print a copy', d: 'It holds the flight voucher for the airport, the hotel voucher for check-in and the transfer voucher for Hewanorra.' },
-    { id: 'baapp', t: 'Add the booking to the BA app', d: 'Use your BA reference (Info, then My bookings) and the lead passenger’s surname.' },
+    { id: 'pass', t: 'Check both passports', d: 'Each must expire after you leave St Lucia on 22 December, be undamaged, and match the names on your booking exactly. Any problem: apply for an <a href="https://www.gov.uk/get-a-passport-urgently"' + EXT + '>urgent passport</a> first thing Monday.' },
+    { id: 'otb', t: 'Save your On the Beach confirmation to both phones and print a copy', d: 'It holds the flight voucher, the hotel voucher for check-in and the transfer voucher for Hewanorra.' },
+    { id: 'baapp', t: 'Add the booking to the BA app', d: 'Use your BA reference (Info, then Bookings) and the lead passenger’s surname.' },
     { id: 'lug', t: 'Fix the transfer’s luggage count', d: 'Your private taxi is booked for 3 pieces of luggage. With two suitcases and two cabin cases, ask Suntransfers to update it so a big enough car comes.' },
-    { id: 'ins', t: 'Buy travel insurance', d: 'It must cover you both in St Lucia, including medical treatment, repatriation, and activities such as snorkelling and horse riding. A GHIC card doesn’t cover St Lucia, treatment is expensive, and Tapion Hospital won’t accept travel insurance for payment. Check the single-item limit covers your MacBook, and save the 24-hour emergency number in both phones.' }
+    { id: 'ins', t: 'Buy travel insurance', d: 'It must cover you both in St Lucia, including medical treatment, repatriation and activities such as snorkelling. Add both policy numbers and emergency lines in Info, then Bookings.' }
   ]},
-  { id: 'g2', date: '2026-12-07', day: 'Mon 7 Dec', title: 'Health and money', items: [
-    { id: 'health', t: 'Book a travel-health check and make sure your tetanus is up to date', d: 'TravelHealthPro recommends tetanus for most travellers, and hepatitis A, dengue, chikungunya or rabies vaccines for some. Even a week out, a nurse can tell you what’s still worthwhile. Zika is present in St Lucia: if either of you is pregnant or planning a pregnancy, read <a href="https://travelhealthpro.org.uk/countries/st-lucia"' + EXT + '>TravelHealthPro’s advice</a> first.' },
-    { id: 'usd', t: 'Order US$150–200 in small notes', d: '$1, $5, $10 and $20 notes for tips, taxis and the street party. Order online for collection, as airport rates are worse.' },
-    { id: 'cards', t: 'Sort your cards', d: 'Take two different cards and keep them in separate places. When a card machine offers pounds or local currency, choose local currency.' },
-    { id: 'phones', t: 'Decide how you’ll use your phones', d: 'St Lucia is outside UK networks’ European roaming deals, so check your network’s price first. Options: your network’s roaming pass, a travel eSIM, or data roaming off and the resort’s free Wi-Fi.' }
+  { id: 'g2', date: '2026-12-07', day: 'Mon 7 Dec', title: 'Money and phones', items: [
+    { id: 'usd', t: 'Order US$100 in small notes', d: '$1, $5, $10 and $20 notes for tips, taxis and the street party. Order online for collection, as airport rates are worse.' },
+    { id: 'esim', t: 'Sort an eSIM for each phone', d: 'St Lucia isn’t covered by UK networks’ European roaming. Check both iPhones can take an eSIM (Settings, then Mobile Service), buy a St Lucia or Caribbean data plan from a travel eSIM app such as Airalo or Holafly, and install it at home on Wi-Fi. Switch it on when you land and leave your UK SIM’s data roaming off.' }
   ]},
   { id: 'g3', date: '2026-12-08', day: 'Tue 8 Dec', title: 'Book and buy', items: [
-    { id: 'exc', t: 'Book the excursion for Wednesday 16 or Thursday 17 December', d: 'See Info, then Excursion. Keep later days free in case the weather cancels a sailing.' },
-    { id: 'lifts', t: 'Agree the Gatwick lifts with your family', d: 'Mon 14 Dec: drop-off at the South Terminal by 09:45. The forecourt drop-off zone costs £10 for up to 10 minutes, paid online by midnight the next day. The Long Stay car park is free for up to 2 hours, with a shuttle bus. Wed 23 Dec: you land at 07:35, and Gatwick asks drivers collecting passengers to use the Short Stay car parks. Aim for about 08:30 and track BA2158X that morning.' },
-    { id: 'buy', t: 'Buy what’s missing from the packing list', d: 'Plenty of sun cream, after-sun, DEET insect repellent, travel-sickness tablets, electrolyte tablets, anti-chafe balm and luggage scales.' }
+    { id: 'exc', t: 'Book an excursion for Wednesday 16 or Thursday 17 December', d: 'See Explore, then Excursions. Keep later days free in case the weather cancels a sailing.' },
+    { id: 'buy', t: 'Buy what’s missing from the packing lists', d: 'Sun cream, after-sun, DEET insect repellent, first-aid bits and luggage scales.' },
+    { id: 'epi', t: 'Check Sophia’s EpiPens', d: 'At least two, all in date, plus a GP letter or prescription copy to show at security. Order replacements now if any expire before January.' }
   ]},
   { id: 'g4', date: '2026-12-09', day: 'Wed 9 Dec', title: 'Back-ups', items: [
-    { id: 'meds', t: 'Sort medication', d: 'Enough for the trip plus a few spare days, in original packaging, with a copy of any prescription.' },
     { id: 'copies', t: 'Copy your documents', d: 'Photograph passports, insurance and booking documents, email them to yourselves and print one set.' },
-    { id: 'mac', t: 'Get your MacBook ready', d: 'Update macOS, back it up, turn on Find My, and download films or series for the flight.' },
-    { id: 'apps', t: 'Download apps', d: 'The BA app, WhatsApp and an offline Google Map of St Lucia.' },
-    { id: 'share', t: 'Share your plans with a family member', d: 'Flights, resort and insurance details.' }
+    { id: 'mac', t: 'Get the MacBook ready', d: 'Update macOS, back it up, turn on Find My, and download films or series for the flight.' }
   ]},
-  { id: 'g5', date: '2026-12-10', day: 'Thu 10 Dec', title: 'Clothes and home', items: [
-    { id: 'dress', t: 'Check your outfits against the dress code', d: 'Secrets’ à la carte restaurants require men to wear long trousers and a collared or dress shirt at dinner, with no flip-flops for anyone. See Info, then Flights and hotel.' },
-    { id: 'house', t: 'Prepare the house', d: 'Heating on a low or frost setting, bins out, post and plants sorted, perishables used up.' }
+  { id: 'g5', date: '2026-12-11', day: 'Fri 11 Dec', title: 'Immigration form opens', items: [
+    { id: 'eform', t: 'Complete St Lucia’s online immigration form', d: 'Do it at <a href="https://travelslu.govt.lc/en"' + EXT + '>travelslu.govt.lc</a>, no more than 3 days before arrival, so from today. Have your flight number (BA2159X), both passports and an email address ready. You get a QR code by email: screenshot it and print a copy.' }
   ]},
-  { id: 'g6', date: '2026-12-11', day: 'Fri 11 Dec', title: 'Immigration form opens', items: [
-    { id: 'eform', t: 'Complete St Lucia’s online immigration form', d: 'Do it at <a href="https://travelslu.govt.lc/en"' + EXT + '>travelslu.govt.lc</a>, no more than 3 days before arrival, so from today. Have your flight number (BA2159X), both passports and an email address ready. You get a QR code by email: screenshot it and print a copy. The tourism board says one form per family; if you’re unsure, fill in one each. Use Edit on the form to correct a mistake.' }
+  { id: 'g6', date: '2026-12-12', day: 'Sat 12 Dec', title: 'Pack', items: [
+    { id: 'recon1', t: 'Reconfirm your flight time in the BA app', d: '48 hours before departure, as On the Beach asks.' },
+    { id: 'pack', t: 'Pack from the packing lists and weigh each suitcase', d: '23 kg maximum per suitcase.' },
+    { id: 'charge', t: 'Charge everything', d: 'Phones, MacBook, headphones and the AirTag.' },
+    { id: 'pick', t: 'Confirm Monday’s 08:15 pickup with your lift', d: 'And check for road closures on the way to Gatwick.' }
   ]},
-  { id: 'g7', date: '2026-12-12', day: 'Sat 12 Dec', title: 'Pack', items: [
-    { id: 'recon1', t: 'Reconfirm your flight time in the BA app from 12:15', d: '48 hours before departure, as On the Beach asks.' },
-    { id: 'pack', t: 'Pack from the packing list and weigh each suitcase', d: '23 kg maximum per suitcase.' },
-    { id: 'charge', t: 'Charge everything', d: 'Phones, MacBook, power banks, headphones and e-readers.' },
-    { id: 'pick', t: 'Confirm Monday’s pickup time with your lift', d: 'And check for road closures.' }
-  ]},
-  { id: 'g8', date: '2026-12-13', day: 'Sun 13 Dec', title: 'The night before', items: [
-    { id: 'checkin1', t: 'Check in online at 12:15', d: 'In the BA app or on ba.com, using your BA reference and the lead passenger’s surname. Online check-in opens 24 hours before departure and closes 90 minutes before.' },
+  { id: 'g7', date: '2026-12-13', day: 'Sun 13 Dec', title: 'The night before', items: [
+    { id: 'checkin1', t: 'Check in online from 12:15', d: 'In the BA app or on ba.com. Online check-in opens 24 hours before departure and closes 90 minutes before.' },
     { id: 'seats', t: 'Choose seats together', d: 'Seat selection is free at check-in, so the earlier you check in, the better the choice.' },
     { id: 'bp', t: 'Save both boarding passes to your phone wallets and print a backup' },
-    { id: 'pocket', t: 'Put travel documents in one pocket of your hand luggage', d: 'Passports, boarding passes, immigration QR code, the On the Beach vouchers, insurance details, cards and dollars.' },
+    { id: 'pocket', t: 'Put travel documents in one pocket of your hand luggage', d: 'Passports, boarding passes, immigration QR code, On the Beach vouchers, cards and dollars.' },
     { id: 'change', t: 'Pack a change of clothes and swimwear in your hand luggage', d: 'In case a suitcase arrives late.' },
-    { id: 'tech', t: 'Keep the MacBook, chargers and power banks in hand luggage', d: 'Power banks are banned from suitcases.' },
-    { id: 'coats', t: 'Sort out coats', d: 'It’s winter at Gatwick but tropical when you land. Wear layers, and hand heavy coats back to your lift at the airport.' },
-    { id: 'alarms', t: 'Set two alarms' }
+    { id: 'tech', t: 'Keep the MacBook, chargers and EpiPens in hand luggage' },
+    { id: 'coats', t: 'Sort out coats', d: 'It’s winter at Gatwick but tropical when you land. Wear layers and hand heavy coats back to your lift.' }
   ]},
-  { id: 'g9', date: '2026-12-15', day: 'Tue 15 Dec', title: 'First morning', items: [
+  { id: 'g8', date: '2026-12-15', day: 'Tue 15 Dec', title: 'First morning', items: [
     { id: 'safe', t: 'Lock passports, spare cash, jewellery and the MacBook in the room safe' },
     { id: 'excpick', t: 'Confirm your excursion pickup time and place', d: 'With the tour company or the resort’s tour desk.' },
-    { id: 'sched', t: 'Get the resort’s daily activities schedule', d: 'Book anything that needs a reservation, such as the teppanyaki table at Himitsu.' },
-    { id: 'rphone', t: 'Save the resort’s phone number in both phones' },
-    { id: 'gym', t: 'Check the gym’s opening hours' }
+    { id: 'sched', t: 'Get the resort’s daily activities schedule', d: 'Book anything that needs a reservation, such as a teppanyaki table at Himitsu.' },
+    { id: 'rphone', t: 'Save the resort’s phone number in both phones', d: 'Listed as +1 758 457 3700. Check it at the front desk.' },
+    { id: 'allergy', t: 'Tell the restaurants about Sophia’s allergy', d: 'Ask the front desk to note it on your booking, and remind the waiter at every meal.' }
   ]},
-  { id: 'g10', date: '2026-12-20', day: 'Sun 20 Dec', title: 'Reconfirm the flight home', items: [
+  { id: 'g9', date: '2026-12-20', day: 'Sun 20 Dec', title: 'Reconfirm the flight home', items: [
     { id: 'recon2', t: 'Reconfirm the return flight time in the BA app', d: '48 hours before departure, as On the Beach asks.' }
   ]},
-  { id: 'g11', date: '2026-12-21', day: 'Mon 21 Dec', title: 'Last full day', items: [
+  { id: 'g10', date: '2026-12-21', day: 'Mon 21 Dec', title: 'Last full day', items: [
     { id: 'checkin2', t: 'Check in online from 19:20', d: '24 hours before departure. Save both boarding passes.' },
     { id: 'pick2', t: 'Note your transfer pickup: Tuesday at 15:30 from the hotel', d: 'Be waiting from 15:15, because the driver waits no more than 15 minutes.' },
     { id: 'late', t: 'Ask reception about late check-out', d: 'Or a room to shower in before the overnight flight.' },
-    { id: 'souv', t: 'Buy souvenirs within your allowance', d: 'Each of you can bring home 4 litres of spirits such as rum, 18 litres of wine, 42 litres of beer, 200 cigarettes and £390 of other goods without paying UK tax.' },
-    { id: 'ecd', t: 'Spend your EC dollars', d: 'They’re hard to change back in the UK. Keep any US dollars for next time.' }
+    { id: 'lift2', t: 'Confirm Wednesday’s 08:30 Gatwick pickup with your lift' }
   ]}
 ];
 
-// Travel-day plans. "at" is the moment in UTC, used to show the next step on the day.
+// Travel-day plans. "at" is the moment in UTC, used to show the next step.
 var TRIPS = {
   out: { label: 'Going out', sub: 'Mon 14 Dec', date: '2026-12-14', zones: [
-    { name: 'At Gatwick', sub: 'UK time', steps: [
-      { id: 'o1', time: '07:00', at: '2026-12-14T07:00:00Z', t: 'Get up', d: 'Eat a proper breakfast and do a last check: passports, phones, wallets, MacBook, chargers and keys.' },
-      { id: 'o2', time: '', t: 'Leave home', d: 'In time to reach Gatwick by 09:45, allowing extra for Monday rush hour. Your lift can use the South Terminal drop-off zone or the free Long Stay car park.' },
-      { id: 'o3', time: '09:45', at: '2026-12-14T09:45:00Z', t: 'Arrive at the South Terminal', d: 'Find the BA check-in zone on the departure screens.' },
-      { id: 'o4', time: '10:15', at: '2026-12-14T10:15:00Z', t: 'Drop your bags', d: 'BA’s World Traveller bag drop opens 2 hours before departure, and check-in closes at 11:15. Show passports and boarding passes, and keep the bag-tag receipts.' },
-      { id: 'o5', time: '11:40', at: '2026-12-14T11:40:00Z', t: 'Be through security', d: 'At Gatwick, liquids in containers up to 2 litres and the MacBook can stay in your bag, though staff may ask to see the laptop separately. Coats and belts come off, and metal water bottles must be empty.' },
-      { id: 'o6', time: '11:55', at: '2026-12-14T11:55:00Z', t: 'Gate closes', d: 'Get food, fill your water bottle and use the toilets, then go to the gate as soon as it shows on the screens.' },
-      { id: 'o7', time: '', t: 'Board', d: 'Groups are called by the number on your boarding pass. Wheelie case in the overhead locker, small bag under the seat in front. Power banks go in the seat pocket or under the seat, never in the overhead locker.' },
-      { id: 'o8', time: '12:15', at: '2026-12-14T12:15:00Z', t: 'Take off on BA2159X', d: '9 hr 5 min. Meals and drinks are included. Set your phones to St Lucia time (4 hours behind), drink plenty of water, walk the aisle every couple of hours and wear compression socks.' },
-      { id: 'o9', time: '', t: 'Before landing', d: 'Get passports and the immigration QR code ready. Haven’t done the form? Fill it in on arrival using the airport’s free Wi-Fi.' }
+    { name: 'Monday 14 December', sub: 'UK time', steps: [
+      { id: 'o1', time: '08:15', at: '2026-12-14T08:15:00Z', t: 'Leave home', d: 'About 1 hr 15 min to Gatwick, plus time for Monday rush hour. Last check: passports, phones, wallets, MacBook, chargers, Sophia’s EpiPens and keys.' },
+      { id: 'o2', time: '09:45', at: '2026-12-14T09:45:00Z', t: 'Arrive at Gatwick South Terminal', d: 'Dropped off at the South Terminal forecourt. BA bag drop opens at 10:15 and check-in closes at 11:15. Then go through security.' },
+      { id: 'o3', time: '11:30', at: '2026-12-14T11:30:00Z', t: 'Boarding opens', note: 'about', d: 'Head to the gate as soon as it shows on the screens. The gate closes at 11:55.' },
+      { id: 'o4', time: '12:15', at: '2026-12-14T12:15:00Z', t: 'Take off on BA2159X', d: '9 hr 5 min. Meals and drinks included. Set your phones to St Lucia time (4 hours behind) and drink plenty of water.' }
     ]},
     { name: 'In St Lucia', sub: 'St Lucia time, 4 hours behind the UK', steps: [
-      { id: 'o10', time: '17:20', at: '2026-12-14T21:20:00Z', t: 'Land at Hewanorra', d: 'At Immigration, hand over passports and the QR code and give your address: Secrets St. Lucia Resort & Spa, Choc Bay. Check your passport gets stamped, then collect bags and go through Customs.' },
-      { id: 'o11', time: '', t: 'Go to the SLSPA Welcome Desk', d: 'Once you leave the secure arrivals area, head straight there and give the attendant your name. A driver from Island Alliance Group is called and walks you to the car; you may be asked to sign a sheet. No driver? Call Suntransfers on ' + SUN_TEL + ' before paying for a taxi, because other transport isn’t refunded unless they approve it first.' },
-      { id: 'o12', time: '', t: 'The drive to the resort', d: 'About 1 hr 20 min. It’s dark by about 17:40 and the roads wind, so take a travel-sickness tablet if you’re prone.' },
-      { id: 'o13', time: '19:00', at: '2026-12-14T23:00:00Z', t: 'Check in at Secrets', d: 'Show passports and the hotel voucher. The hotel may take a card for a refundable security deposit, and may charge St Lucia’s tourism levy if it isn’t already included: US$6 per person per night, so US$96 for your stay. Then eat and sleep, as your body will think it’s 23:00.' }
+      { id: 'o5', time: '17:20', at: '2026-12-14T21:20:00Z', t: 'Land at Hewanorra', note: 'ETA', d: 'At Immigration, hand over passports and the QR code, and give your address: Secrets St. Lucia Resort & Spa, Choc Bay. Then bags and Customs. Switch on your eSIM.' },
+      { id: 'o6', time: '18:00', at: '2026-12-14T22:00:00Z', t: 'Transfer pickup', note: 'about', d: 'Go straight to the SLSPA Welcome Desk outside arrivals and give your name. A driver from Island Alliance Group walks you to the car. No driver? Call Suntransfers on ' + SUN_TEL + ' before paying for a taxi.' },
+      { id: 'o7', time: '19:20', at: '2026-12-14T23:20:00Z', t: 'Arrive at Secrets', note: 'ETA', d: 'About 1 hr 20 min drive on winding roads in the dark. Check in with passports and the hotel voucher, then eat and sleep: your body will think it’s 23:20.' }
     ]}
   ]},
   home: { label: 'Coming home', sub: 'Tue 22 Dec', date: '2026-12-22', zones: [
     { name: 'Tuesday 22 December', sub: 'St Lucia time', steps: [
-      { id: 'h1', time: '', t: 'Pack liquids for St Lucia’s security rules', d: 'Gatwick’s 2-litre allowance doesn’t apply there, so assume the 100 ml limit: rum, hot sauce, sun cream and toiletries go in your suitcases.' },
-      { id: 'h2', time: '', t: 'Empty the room safe', d: 'Including passports and the MacBook. Then check drawers, the bathroom and chargers by the bed.' },
-      { id: 'h3', time: '', t: 'Keep out for the flight', d: 'Passports, boarding passes, phones, MacBook and chargers, toothbrushes, medication and warm layers. Gatwick at 07:35 in December is cold.' },
-      { id: 'h4', time: '15:15', at: '2026-12-22T19:15:00Z', t: 'Wait in the hotel lobby with your bags', d: 'If you haven’t found the driver by 15:35, call Suntransfers on ' + SUN_TEL + ' straight away.' },
-      { id: 'h5', time: '15:30', at: '2026-12-22T19:30:00Z', t: 'Transfer pickup', d: 'Private taxi with Suntransfers, about 1 hr 20 min to Hewanorra.' },
-      { id: 'h6', time: '16:50', at: '2026-12-22T20:50:00Z', t: 'Arrive at Hewanorra', d: 'BA check-in usually closes 60 minutes before departure (18:20). Be ready to take the MacBook out of your bag at security.' },
-      { id: 'h7', time: '', t: 'Check in, drop bags and go through security', d: 'Duty-free drinks bought after security can go in hand luggage; keep them sealed with the receipt.' },
-      { id: 'h8', time: '19:20', at: '2026-12-22T23:20:00Z', t: 'Take off on BA2158X', d: '8 hr 15 min overnight. Try to sleep.' }
+      { id: 'h1', time: '12:00', at: '2026-12-22T16:00:00Z', t: 'Check out', d: 'Go through the leaving-the-hotel checklist above first. Ask the front desk to store your bags until pickup.' },
+      { id: 'h2', time: '15:30', at: '2026-12-22T19:30:00Z', t: 'Transfer pickup', d: 'Be in the lobby with your bags from 15:15. Not found the driver by 15:35? Call Suntransfers on ' + SUN_TEL + '.' },
+      { id: 'h3', time: '16:50', at: '2026-12-22T20:50:00Z', t: 'Arrive at Hewanorra', note: 'ETA', d: 'BA check-in closes at 18:20. Assume the 100 ml liquids limit at security.' },
+      { id: 'h4', time: '18:35', at: '2026-12-22T22:35:00Z', t: 'Boarding opens', note: 'about', d: 'Go to the gate when it’s called.' },
+      { id: 'h5', time: '19:20', at: '2026-12-22T23:20:00Z', t: 'Take off on BA2158X', d: '8 hr 15 min overnight. Try to sleep.' }
     ]},
     { name: 'Wednesday 23 December', sub: 'UK time', steps: [
-      { id: 'h9', time: '07:35', at: '2026-12-23T07:35:00Z', t: 'Land at Gatwick South Terminal', d: 'Use the ePassport gates, collect your bags and walk through the green “nothing to declare” channel if you’re within your allowances.' },
-      { id: 'h10', time: '', t: 'Meet your lift in the South Terminal Short Stay car park' },
-      { id: 'h11', time: '', t: 'Beat jet lag', d: 'Get some daylight and stay up until a normal bedtime.' }
+      { id: 'h6', time: '07:35', at: '2026-12-23T07:35:00Z', t: 'Land at Gatwick South Terminal', note: 'ETA', d: 'ePassport gates, collect your bags, then the green channel.' },
+      { id: 'h7', time: '08:30', at: '2026-12-23T08:30:00Z', t: 'Pickup from Gatwick', d: 'Your lift meets you at the South Terminal. Gatwick asks drivers collecting passengers to use the Short Stay car park. Message them when you have your bags.' },
+      { id: 'h8', time: '09:45', at: '2026-12-23T09:45:00Z', t: 'Home', note: 'ETA', d: 'Get some daylight and stay up until a normal bedtime to beat jet lag.' }
     ]}
   ]}
 };
 
-var PACK = [
-  { id: 'hand', name: 'Hand luggage', note: 'Each of you: one cabin bag up to 56 × 45 × 25 cm, plus a small bag up to 40 × 30 × 15 cm that fits under the seat.', items: [
-    ['ph1', 'Phone charger and cable'], ['ph2', 'MacBook and charger, in a padded sleeve'],
-    ['ph3', 'Power bank: no more than 2 each, up to 100Wh, never in a suitcase'], ['ph4', 'Wired headphones for the seatback screen'],
-    ['ph5', 'Medication in original packaging, with prescription copies'], ['ph6', 'A change of clothes and swimwear'],
-    ['ph7', 'Hoodie and socks, as planes get cold (Sophia: pack an extra layer or travel blanket)'], ['ph8', 'Neck pillow, eye mask and earplugs'],
-    ['ph9', 'Compression socks'], ['ph10', 'Empty plastic water bottle'],
-    ['ph11', 'Snacks and chewing gum (gum helps your ears on landing)'], ['ph12', 'Lip balm, moisturiser and face wipes for the dry cabin air'],
-    ['ph13', 'Toothbrush and toothpaste for the overnight flight home'], ['ph14', 'Glasses or contact lenses, plus sunglasses']
-  ]},
-  { id: 'docs', name: 'Documents', note: 'Keep all of these in your hand luggage.', items: [
-    ['pd1', 'Both passports'], ['pd2', 'Phones with boarding passes, the BA app and the immigration QR code'],
-    ['pd3', 'Printed boarding passes, booking documents and insurance policy'], ['pd4', 'Two bank cards, kept in different places'],
-    ['pd5', 'US dollars in small notes'], ['pd6', 'Driving licence as back-up photo ID (tours ask for ID before serving alcohol)'], ['pd7', 'A pen']
-  ]},
-  { id: 'ben', name: 'Ben', note: 'Suitcase: 23 kg maximum.', items: [
-    ['pb1', '3 pairs of swim shorts'], ['pb2', '6–8 T-shirts with sleeves'], ['pb3', '4–5 pairs of knee-length shorts'],
-    ['pb4', '5–6 collared or short-sleeve dress shirts for dinner'], ['pb5', '2–3 pairs of chinos or long trousers for dinner'],
-    ['pb6', 'Smart trainers or loafers for dinner'], ['pb7', 'Flip-flops or sliders'], ['pb8', 'Water shoes for the boat trip and rocky beaches'],
-    ['pb9', 'Running shoes (they also cover ziplining, hiking or riding)'], ['pb10', '4–5 sets of lightweight, sweat-wicking running and gym kit, plus running socks'],
-    ['pb11', 'Running cap or visor, and sports sunglasses'], ['pb12', 'Running belt or armband for your phone and room key'],
-    ['pb13', 'Anti-chafe balm and electrolyte tablets'], ['pb14', 'Wireless headphones for runs and the gym'],
-    ['pb15', 'Underwear, socks and nightwear for 10 days'], ['pb16', 'Cap and a light rain jacket'], ['pb17', 'Deodorant, razor and hair products']
-  ]},
-  { id: 'sophia', name: 'Sophia', note: 'Suitcase: 23 kg maximum.', items: [
-    ['ps1', '4–5 swimsuits or bikinis, one dark for the mud bath'], ['ps2', 'Beach cover-ups or kaftans (needed over swimwear in Casual restaurants)'],
-    ['ps3', 'Sundresses, shorts and tops for the day'], ['ps4', 'Dresses, skirts or smart trousers for dinner'],
-    ['ps5', 'Dress sandals for dinner, plus flip-flops, water shoes and trainers'], ['ps6', 'Cardigan or pashmina for air-conditioned restaurants and evenings'],
-    ['ps7', 'Hair tools (UK plugs fit), heat protector and anti-frizz products for the humidity'], ['ps8', 'Make-up, including waterproof mascara and setting spray for the heat'],
-    ['ps9', 'Underwear, nightwear, sun hat and sunglasses']
-  ]},
-  { id: 'shared', name: 'Shared', note: 'Split between the two suitcases.', items: [
-    ['px1', 'Sun cream, SPF 30–50 and more than you think, plus SPF lip balm'], ['px2', 'After-sun or aloe vera gel'], ['px3', 'Insect repellent containing DEET'],
-    ['px4', 'First-aid kit: plasters, paracetamol, ibuprofen, antihistamines, bite cream, rehydration sachets, and anti-diarrhoea and travel-sickness tablets'],
-    ['px5', 'Toiletries and toothbrushes (the resort supplies basics)'], ['px6', 'Waterproof phone pouch'], ['px7', 'Beach bag and a small day pack for the excursion'],
-    ['px8', 'UK 4-way extension lead for charging by the bed'], ['px9', 'Luggage scales'], ['px10', 'Laundry bag'], ['px11', 'Reusable water bottles'],
-    ['px12', 'Optional: your own snorkel mask (tours provide gear)']
-  ]}
+var LEAVE = [
+  ['lh1', 'Empty the room safe', 'Passports, cash, cards, jewellery and the MacBook.'],
+  ['lh2', 'Check every drawer, the wardrobe and the bedside tables'],
+  ['lh3', 'Check the bathroom, including the shower', 'Toothbrushes, razors, OneBlade and make-up.'],
+  ['lh4', 'Unplug every charger and plug by the bed and desk'],
+  ['lh5', 'Look under the bed and behind the doors'],
+  ['lh6', 'Check the balcony and swim-out terrace', 'Swimwear, sliders and sunglasses left drying.'],
+  ['lh7', 'Pack liquids over 100 ml in your suitcases', 'Rum, sun cream and toiletries.'],
+  ['lh8', 'Keep out for the flight', 'Passports, boarding passes, phones, MacBook, chargers, Sophia’s EpiPens, toothbrushes and warm layers: Gatwick at 07:35 is cold.'],
+  ['lh9', 'Settle any extras at the front desk', 'Such as spa treatments.'],
+  ['lh10', 'Hand in your room keys and store your bags until 15:30']
 ];
+
+// Packing: two people, each with hand luggage and suitcase.
+var PACK = {
+  ben: { name: 'Ben', secs: [
+    { id: 'hand', name: 'Hand luggage', items: [
+      ['bh1', 'Phone'], ['bh2', 'MacBook'], ['bh3', 'AirPods Max'], ['bh4', 'Painkillers + Toiletries'], ['bh5', 'Hoodie'],
+      ['bh6', 'Chewing Gum + Snus'], ['bh7', 'Lip Seal + Face Wipes'], ['bh8', 'Passport', 1], ['bh9', 'Boarding pass', 1],
+      ['bh10', 'Immigration QR code', 1], ['bh11', 'Printed boarding passes, booking documents and insurance policy'],
+      ['bh12', 'Wallet', 1], ['bh13', 'AirTag'], ['bh14', 'US dollars in small notes'], ['bh15', 'Driving licence as back-up photo ID'], ['bh16', 'A pen']
+    ]},
+    { id: 'case', name: 'Suitcase', note: '23 kg max', items: [
+      ['bc1', 'Swimming Shorts'], ['bc2', 'T Shirts'], ['bc3', 'Polo Shirts'], ['bc4', 'Shorts'], ['bc5', 'Sleeved shirts'], ['bc6', 'Trainers'],
+      ['bc7', 'Running Shoes'], ['bc8', 'Sliders'], ['bc9', 'Gym/Running tops'], ['bc10', 'Gym/Running shorts'], ['bc11', 'Underwear'], ['bc12', 'Socks'],
+      ['bc13', 'Baseball cap'], ['bc14', 'Deodorant'], ['bc15', 'Aftershave'], ['bc16', 'Moisturiser'], ['bc17', 'Philips OneBlade'],
+      ['bc18', 'Nail/Hair Accessories'], ['bc19', 'Toothbrush + Toothpaste'], ['bc20', 'Shower Accessories'], ['bc21', 'Stain Wipes'],
+      ['bc22', 'First-aid kit: plasters, paracetamol, ibuprofen, antihistamines, bite cream, rehydration sachets, anti-diarrhoea tablets and wipes'],
+      ['bc23', 'Insect repellent containing DEET'], ['bc24', 'Multi-USB Charging Plug'], ['bc25', 'Luggage scales'], ['bc26', 'Sunglasses']
+    ]}
+  ]},
+  sophia: { name: 'Sophia', secs: [
+    { id: 'hand', name: 'Hand luggage', items: [
+      ['sh0', 'EpiPens: at least 2, never in the suitcase', 1, 'Carry them in your handbag or under-seat bag with the GP letter or prescription, so you can reach one during the flight. In St Lucia, keep two with you at all times: day bag on excursions, beach bag at the pool, handbag at dinner. Ben should know where they are.'],
+      ['sh1', 'Phone'], ['sh2', 'Beats Headphones'], ['sh3', 'Toiletries'], ['sh4', 'Hoodie'], ['sh5', 'Chewing Gum + Snus'],
+      ['sh6', 'Lip Seal + Face Wipes'], ['sh7', 'Empty water bottle'], ['sh8', 'Passport', 1], ['sh9', 'Boarding pass', 1], ['sh10', 'Immigration QR code', 1],
+      ['sh11', 'Printed boarding passes, booking documents and insurance policy'], ['sh12', 'Cards/Cash', 1], ['sh13', 'Driving licence as back-up photo ID']
+    ]},
+    { id: 'case', name: 'Suitcase', note: '23 kg max', items: [
+      ['sc1', 'Bikinis'], ['sc2', 'Beach cover-ups'], ['sc3', 'Sundresses, shorts and tops for the day'], ['sc4', 'Dresses, skirts or smart trousers for dinner'],
+      ['sc5', 'Dress sandals for dinner, plus flip-flops and trainers'], ['sc6', 'Cardigan or pashmina for air-conditioned restaurants and evenings'],
+      ['sc7', 'Hair tools (UK plugs fit), heat protector and anti-frizz products for the humidity'], ['sc8', 'Make-up, including waterproof mascara and setting spray for the heat'],
+      ['sc9', 'Underwear, nightwear, baseball cap and sunglasses'], ['sc10', 'Sun cream, SPF 30–50, SPF lip balm'], ['sc11', 'After-sun or aloe vera gel'],
+      ['sc12', 'Toiletries and toothbrushes'], ['sc13', 'Beach bag and a small day pack for the excursion'], ['sc14', 'Reusable water bottles'],
+      ['sc15', 'Spare EpiPen, if you have more than two', 0, 'The two you carry stay in your hand luggage. A third can go in the suitcase as a back-up.']
+    ]}
+  ]}
+};
 
 var REFS = [
   { k: 'otb', label: 'On the Beach booking' },
   { k: 'ba', label: 'British Airways reference' },
   { k: 'hotel', label: 'Hotel reservation' },
-  { k: 'transfer', label: 'Transfer reference (Suntransfers)' },
-  { k: 'policy', label: 'Travel insurance policy number' }
+  { k: 'transfer', label: 'Suntransfers reference' }
+];
+var INS = [
+  { who: 'Ben', p: 'insBen', tel: 'insBenTel' },
+  { who: 'Sophia', p: 'insSophia', tel: 'insSophiaTel' }
 ];
 
 var CONTACTS = [
   { name: 'Emergency services', note: 'Police, ambulance or fire', tel: '911', show: '911', sos: true },
+  { name: 'Secrets St. Lucia', note: 'Resort. Check the number at the front desk', tel: HOTEL_TEL, show: '+1 758 457 3700' },
   { name: 'Suntransfers local office', note: 'Airport pickups', tel: '+14842028086', show: '+1 484 202 8086' },
   { name: 'Suntransfers UK', note: 'Transfer bookings', tel: '+442045879973', show: '+44 20 4587 9973' },
   { name: 'On the Beach in-resort support', note: 'Any problem with the package', tel: '+443330031934', show: '+44 333 003 1934' },
-  { name: 'Travel insurance 24-hour line', note: 'Medical emergencies and claims', tel: '+442920107777', show: '+44 29 2010 7777' },
   { name: 'FCDO 24-hour line', note: 'UK government help abroad', tel: '+442070085000', show: '+44 20 7008 5000' }
 ];
 
-/* ================= STATE ================= */
-var KEY = 'stlucia-trip-v1';
-var S = { ticks: {}, refs: {}, open: {}, rate: 1.30, tab: 'today', pack: 'hand', trip: 'out' };
-try { var saved = JSON.parse(localStorage.getItem(KEY)); if (saved && typeof saved === 'object') for (var k in saved) S[k] = saved[k]; } catch (e) {}
-function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
-if (!S.seeded) { S.ticks.ins = true; S.ticks.lug = true; S.seeded = 1; save(); } // already done in Ben's doc
+var EXCURSIONS = [
+  { id: 'catamaran', feature: true, name: 'Pitons and Soufrière catamaran day', by: 'Sea Spray “Tout Bagay”', facts: ['About 7 hours', 'From 08:30', 'From US$145 each'],
+    d: 'The classic day out from the north, with hotel pickup.', list: ['Sail past Marigot Bay and the Pitons', 'Mud bath at the Sulphur Springs drive-in volcano', 'Toraille Waterfall', 'Creole lunch, snorkel stop and drinks on board'],
+    links: [['Book direct', 'https://rainforestadventure.com/package/catamaran-excursions-tout-bagay/'], ['Expedia UK', 'https://www.expedia.co.uk/things-to-do/full-day-catamaran-cruise-tour-to-soufriere.a272203.activity-details']] },
+  { id: 'tram', name: 'Rainforest tram, hike and zipline', by: 'Rainforest Adventures “Ultimate Three”', facts: ['About 4 hours', 'From 09:00', 'From US$95 each'],
+    d: 'Aerial tram over the rainforest canopy, a guided trail and a zipline course. Closed-toe shoes needed.', links: [['Book', 'https://rainforestadventure.com/package/ultimate-three-package/']] },
+  { id: 'tetpaul', name: 'Tet Paul hike and Soufrière catamaran', by: 'Rainforest Adventures', facts: ['About 7 hours', 'From 08:30', 'From US$160 each'],
+    d: 'Short guided hike with the best Piton views, local lunch, snorkelling and a sail through Marigot Bay.', links: [['Book', 'https://rainforestadventure.com/package/tet-paul-hike-soufriere-catamaran-experience/']] },
+  { id: 'sapphire', name: 'Sapphire Falls hike and cruise', by: 'Rainforest Adventures', facts: ['About 7 hours', 'From 08:30', 'From US$160 each'],
+    d: 'Rainforest hike to a waterfall, Creole lunch, then a catamaran with a swim and snorkel stop.', links: [['Book', 'https://rainforestadventure.com/package/soufriere-sapphire-falls-hike-cruise/']] },
+  { id: 'sunset', name: 'Sunset cruise', by: 'Sea Spray', facts: ['About 2 hours', 'Late afternoon', 'From US$75 each'],
+    d: 'Catamaran along the coast at sunset with drinks and nibbles. Easy evening out.', links: [['Book', 'https://rainforestadventure.com/package/st-lucia-sunset-cruise/']] },
+  { id: 'horse', name: 'Horse ride and swim', by: 'Sandy Hoofs, Gros Islet', facts: ['About 2 hours', 'Beginners welcome'],
+    d: 'Ride along the beach and into the sea. Close to Choc Bay by taxi.', links: [['Website', 'https://www.sandyhoofs.com']] },
+  { id: 'pigeon', name: 'Pigeon Island National Landmark', by: 'Gros Islet', facts: ['Half day', 'Do it yourself by taxi'],
+    d: 'Fort ruins, a small museum, a beach and the short climb to Signal Peak for views over Rodney Bay.', links: [['Info', 'https://www.stlucia.org/en/places-to-visit/pigeon-island/']] },
+  { id: 'chastanet', name: 'Snorkelling at Anse Chastanet', by: 'Soufrière', facts: ['Day trip', 'Calmest December to May'],
+    d: 'Some of the island’s best snorkelling straight off the beach, with a shaded path to quieter Anse Mamin.', links: [['Info', 'https://www.stlucia.org/en/places-to-visit/anse-chastanet-anse-mamin/']] },
+  { id: 'farms', name: 'Chocolate and rum', by: 'Rabot Estate, St. Lucia Distillers', facts: ['Half or full day'],
+    d: 'Tour a cacao estate near Soufrière or the island’s rum distillery in the Roseau Valley, with tastings.', links: [['Info', 'https://www.stlucia.org/en/things-to-do/local-farms-distilleries/']] },
+  { id: 'sulphur', name: 'Sulphur Springs mud baths', by: 'Soufrière', facts: ['Often part of a catamaran day'],
+    d: 'Steaming vents and warm volcanic mud pools. Wear dark swimwear and leave silver jewellery behind.', links: [['Info', 'https://www.stlucia.org/en/places-to-visit/sulphur-springs/']] }
+];
+
+var EVENTS = [
+  { dd: 'Every', mm: 'night', t: 'At the resort', d: 'Evening entertainment, live shows and karaoke. Check the daily schedule from the front desk.' },
+  { dd: '18', mm: 'Fri', t: 'Gros Islet Friday Night Street Party', d: 'From sunset. Street food, Piton beer, sound systems and dancing, running weekly for over 50 years. Go by taxi and take little cash.', link: 'https://www.stlucia.org/en/places-to-visit/gros-islet/' },
+  { dd: '18', mm: 'Fri', t: 'Anse La Raye fish fry', d: 'Fried fish, lobster and local dishes in a fishing village on the west coast. The tourism site says both “every Friday” and “last Friday of the month”, so check at the tour desk.', link: 'https://www.stlucia.org/en/places-to-visit/anse-la-raye/' },
+  { dd: '19', mm: 'Sat', t: 'Dennery seafood night', d: 'Saturday night seafood and music by the beach on the east coast.', link: 'https://www.stlucia.org/en/things-to-do/caribbean-energy-by-night/' },
+  { dd: 'Most', mm: 'nights', t: 'Rodney Bay Village', d: 'Restaurants, bars, live music and karaoke near the marina, a short taxi ride north.' },
+  { dd: 'Dec', mm: '', t: 'Christmas in Castries', d: 'Derek Walcott Square is lit up at the Festival of Lights on 13 December, the night before you land. Ask the tour desk what Christmas events are on during your stay.', link: 'https://www.stlucia.org/en/events' }
+];
+
+var TRY = [
+  ['Green fig and saltfish', 'The national dish: green bananas with salted cod.'],
+  ['Accra', 'Crispy saltfish fritters, a great snack at the street party.'],
+  ['Bake and saltfish', 'Fried bread with saltfish, a local breakfast.'],
+  ['Cocoa tea', 'Hot chocolate made with local cocoa and spices.'],
+  ['Piton beer', 'The island’s own lager.'],
+  ['Local rum', 'Chairman’s Reserve and Bounty, made by St. Lucia Distillers.'],
+  ['Fresh coconut water', 'Straight from the coconut at roadside stalls.'],
+  ['Roti', 'Curry wrapped in flatbread, sold in most towns.']
+];
+var AROUND = [
+  ['Reduit Beach', 'Long sandy beach at Rodney Bay with calm water.'],
+  ['Castries Market', 'Spices, crafts and fruit. Busiest on Saturday mornings.', 'https://www.stlucia.org/en/places-to-visit/castries/'],
+  ['Marigot Bay', 'Beautiful sheltered bay with restaurants on the water.', 'https://www.stlucia.org/en/places-to-visit/marigot-bay/'],
+  ['Rodney Bay marina', 'Dinner with a view of the yachts.']
+];
+
+/* ================= LOCAL STATE ================= */
+var KEY_UI = 'stlucia-ui-v2', KEY_D = 'stlucia-data-v2', KEY_Q = 'stlucia-queue-v2', KEY_CODE = 'stlucia-code', KEY_WX = 'stlucia-wx', KEY_FX = 'stlucia-fx';
+function load(k, def) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? def : v; } catch (e) { return def; } }
+function store(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+var S = load(KEY_UI, {}); // UI only
+['open'].forEach(function (k) { if (!S[k] || typeof S[k] !== 'object') S[k] = {}; });
+S.tab = S.tab || 'home'; S.plan = S.plan || 'todo'; S.who = S.who || 'ben'; S.info = S.info || '';
+function saveUI() { store(KEY_UI, S); }
+
+// Shared data: ticks, hidden items, added items, booking refs.
+var D = load(KEY_D, null);
+if (!D) {
+  D = { ticks: { ins: true, lug: true }, hidden: {}, adds: {}, refs: {} };
+  var old = load('stlucia-trip-v1', null); // carry over from the first version
+  if (old) { if (old.ticks) for (var k in old.ticks) D.ticks[k] = old.ticks[k]; if (old.refs) for (var r in old.refs) if (old.refs[r]) D.refs[r] = old.refs[r]; if (old.refs && old.refs.policy) D.refs.insBen = old.refs.policy; if (old.rate) S.rate = old.rate; }
+  store(KEY_D, D);
+}
+['ticks', 'hidden', 'adds', 'refs'].forEach(function (k) { if (!D[k] || typeof D[k] !== 'object') D[k] = {}; });
+var Q = load(KEY_Q, []);
+var CODE = load(KEY_CODE, '');
 
 var qs = new URLSearchParams(location.search);
 var NOW0 = qs.get('now') ? Date.parse(qs.get('now')) : NaN; // testing aid: ?now=2026-12-14T09:00:00Z
 var LOADED = Date.now();
 function now() { return isNaN(NOW0) ? new Date() : new Date(NOW0 + (Date.now() - LOADED)); }
 
+/* ================= SYNC (Firebase Realtime Database over REST) ================= */
+var syncState = 'off', es = null, flushing = false, retryTimer = null;
+function normCode(c) { var s = String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); return s.replace(/(.{4})(?=.)/g, '$1-'); }
+function codeOk(c) { return c.replace(/-/g, '').length >= 20; }
+function base() { return SYNC_DB.replace(/\/+$/, '') + '/trips/' + encodeURIComponent(CODE); }
+function setPath(obj, path, val) {
+  var parts = path.split('/').filter(Boolean);
+  if (!parts.length) return val;
+  var o = obj;
+  for (var i = 0; i < parts.length - 1; i++) { if (!o[parts[i]] || typeof o[parts[i]] !== 'object') o[parts[i]] = {}; o = o[parts[i]]; }
+  if (val === null || val === undefined) delete o[parts[parts.length - 1]]; else o[parts[parts.length - 1]] = val;
+  return obj;
+}
+function normD(x) { x = (x && typeof x === 'object') ? x : {}; ['ticks', 'hidden', 'adds', 'refs'].forEach(function (k) { if (!x[k] || typeof x[k] !== 'object') x[k] = {}; }); return x; }
+function write(path, val) {
+  D = normD(setPath(D, path, val)); store(KEY_D, D);
+  if (SYNC_DB && CODE) { Q = Q.filter(function (w) { return w.p !== path; }); Q.push({ p: path, v: val === undefined ? null : val }); store(KEY_Q, Q); flush(); }
+}
+function flush() {
+  if (!SYNC_DB || !CODE || flushing || !Q.length) return;
+  if (navigator.onLine === false) { setSync('off'); return; }
+  flushing = true;
+  var w = Q[0];
+  fetch(base() + w.p + '.json', { method: w.v === null ? 'DELETE' : 'PUT', body: w.v === null ? undefined : JSON.stringify(w.v) })
+    .then(function (res) {
+      flushing = false;
+      if (res.ok || res.status === 400) { // 400 = rejected by the rules; drop it rather than retry forever
+        Q.shift(); store(KEY_Q, Q); flush();
+      } else { retryLater(); }
+    }).catch(function () { flushing = false; retryLater(); });
+}
+function retryLater() { setSync('off'); clearTimeout(retryTimer); retryTimer = setTimeout(flush, 8000); }
+function setSync(s) { if (syncState === s) return; syncState = s; var els = document.querySelectorAll('[data-syncbadge]'); Array.prototype.forEach.call(els, function (el) { el.outerHTML = syncBadge(); }); }
+function startSync() {
+  if (es) { es.close(); es = null; }
+  if (!SYNC_DB || !CODE || typeof EventSource === 'undefined') { setSync('off'); return; }
+  es = new EventSource(base() + '.json');
+  es.addEventListener('put', function (e) { onRemote(e, false); });
+  es.addEventListener('patch', function (e) { onRemote(e, true); });
+  es.onopen = function () { setSync('live'); flush(); };
+  es.onerror = function () { setSync('off'); };
+}
+function onRemote(e, isPatch) {
+  var msg; try { msg = JSON.parse(e.data); } catch (x) { return; }
+  if (!msg) return;
+  setSync('live');
+  if (!isPatch && (msg.path === '/' || msg.path === '')) {
+    if (msg.data == null) { // a brand-new trip code: upload what this phone has
+      Q = Q.filter(function (w) { return w.p !== ''; }); Q.unshift({ p: '', v: D }); store(KEY_Q, Q); flush(); return;
+    }
+    D = normD(msg.data);
+    Q.forEach(function (w) { D = normD(setPath(D, w.p, w.v)); }); // keep this phone's unsent changes on top
+  } else if (isPatch) {
+    for (var k in msg.data) D = normD(setPath(D, msg.path.replace(/\/$/, '') + '/' + k, msg.data[k]));
+  } else {
+    D = normD(setPath(D, msg.path, msg.data));
+  }
+  store(KEY_D, D);
+  scheduleRender();
+}
+var renderTimer;
+function scheduleRender() {
+  clearTimeout(renderTimer);
+  renderTimer = setTimeout(function () {
+    var a = document.activeElement;
+    if (a && (a.tagName === 'INPUT') && view.contains(a)) return; // don't wipe what someone is typing
+    render(true);
+  }, 120);
+}
+window.addEventListener('online', function () { flush(); if (!es || es.readyState === 2) startSync(); });
+window.addEventListener('offline', function () { setSync('off'); });
+function setCode(c) {
+  CODE = c; store(KEY_CODE, CODE);
+  Q = []; store(KEY_Q, Q);
+  startSync(); render(true);
+}
+function newCode() {
+  var abc = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', a = new Uint32Array(20), s = '';
+  crypto.getRandomValues(a); for (var i = 0; i < 20; i++) s += abc[a[i] % abc.length];
+  return normCode(s);
+}
+(function codeFromLink() { // ?trip=CODE or #trip=CODE
+  var h = new URLSearchParams(location.hash.slice(1)).get('trip') || qs.get('trip');
+  if (h && codeOk(normCode(h))) { CODE = normCode(h); store(KEY_CODE, CODE); history.replaceState(null, '', location.pathname); }
+})();
+
 /* ================= HELPERS ================= */
 var view = document.getElementById('view');
-var CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+var CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 var CHEV_SVG = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 var PHONE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.2l1.8 4.6-2.3 1.5a11 11 0 0 0 6.2 6.2l1.5-2.3L20 15.8V19a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>';
-var ROUTE_SVG = '<svg viewBox="0 0 120 22" aria-hidden="true"><path d="M2 11H118" stroke="currentColor" stroke-width="2" stroke-dasharray="3 5" stroke-linecap="round"/><g transform="translate(48 -1) scale(1)"><path fill="currentColor" d="M21.5 13.8v-1.9l-8-5V1.6a1.5 1.5 0 0 0-3 0v5.3l-8 5v1.9l8-2.5v5l-2 1.5V19l3.5-1 3.5 1v-1.2l-2-1.5v-5z" transform="rotate(90 12 11)"/></g></svg>';
+var TRASH_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+var STAR_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>';
+var I = {
+  money: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h12l-3-3M17 17H5l3 3"/></svg>',
+  hotel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V8l9-4 9 4v12M3 20h18M8 20v-5h8v5M8 11h.01M12 11h.01M16 11h.01"/></svg>',
+  boat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M12 4l6 9h-6M3 17h18l-2 3H5z"/></svg>',
+  ticket: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 0 0 6v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-6z"/><path d="M14 5v14" stroke-dasharray="2 2.5"/></svg>',
+  phone: PHONE_SVG,
+  plane: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.5 15.8v-1.9l-8-5V3.6a1.5 1.5 0 0 0-3 0v5.3l-8 5v1.9l8-2.5v5l-2 1.5V21l3.5-1 3.5 1v-1.2l-2-1.5v-5z"/></svg>'
+};
 
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function plain(s) { return String(s).replace(/<[^>]+>/g, ''); }
 function dateKey(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
-function zoneKey(d, tz) {
-  var p = {}; new Intl.DateTimeFormat('en-GB', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(d).forEach(function (x) { p[x.type] = x.value; });
-  return p.year + '-' + p.month + '-' + p.day;
-}
+function zoneKey(d, tz) { var p = {}; new Intl.DateTimeFormat('en-GB', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(d).forEach(function (x) { p[x.type] = x.value; }); return p.year + '-' + p.month + '-' + p.day; }
 function hhmm(d, tz) { return new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', hour12: false }).format(d); }
 function dayLabel(d) { return new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }).format(d); }
-function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
-var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+function pad(n) { return String(n).padStart(2, '0'); }
 function isStandalone() { return window.navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches); }
 function isIOS() { return /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
-
-function allCheckItems() { var a = []; CHECK.forEach(function (g) { g.items.forEach(function (it) { a.push(it); }); }); return a; }
-function countDone(ids) { var n = 0; ids.forEach(function (id) { if (S.ticks[id]) n++; }); return n; }
+function countDone(ids) { var n = 0; ids.forEach(function (id) { if (D.ticks[id]) n++; }); return n; }
 function barHTML(done, total) { var pct = total ? Math.round(done / total * 100) : 0; return '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + done + '"><span style="width:' + pct + '%"></span></div>'; }
+function allCheckItems() { var a = []; CHECK.forEach(function (g) { g.items.forEach(function (it) { a.push(it); }); }); return a; }
+function syncBadge() {
+  if (!SYNC_DB) return '<span class="sync" data-syncbadge><i></i>On this phone only</span>';
+  if (!CODE) return '<span class="sync" data-syncbadge><i></i>Not shared yet</span>';
+  return syncState === 'live' ? '<span class="sync live" data-syncbadge><i></i>Shared live</span>' : '<span class="sync off" data-syncbadge><i></i>Offline, will sync</span>';
+}
 
-function itemHTML(it, extra) {
-  var done = !!S.ticks[it.id], open = !!S.open[it.id], hasD = !!it.d;
-  // keep the expand arrow on the same line as the last word
-  var withChev = hasD ? (/\s/.test(it.t) ? it.t.replace(/\s(\S+)$/, ' <span class="nw">$1' + CHEV_SVG + '</span>') : '<span class="nw">' + it.t + CHEV_SVG + '</span>') : it.t;
+function itemHTML(it, opts) {
+  opts = opts || {};
+  var done = !!D.ticks[it.id], open = !!S.open[it.id], hasD = !!it.d;
+  var label = esc(plain(it.t)) ;
+  var tt = opts.raw ? it.t : esc(it.t);
+  if (opts.tag) tt += opts.tag;
+  var withChev = hasD ? '<span>' + tt + '</span><span class="nw">' + CHEV_SVG + '</span>' : tt;
   var title = hasD
     ? '<button type="button" class="t" data-more="' + it.id + '" aria-expanded="' + open + '">' + withChev + '</button>'
-    : '<button type="button" class="t" data-tick="' + it.id + '">' + it.t + '</button>';
+    : '<button type="button" class="t" data-tick="' + it.id + '">' + tt + '</button>';
   return '<li class="item' + (done ? ' done' : '') + '">' +
-    '<button type="button" class="tick" data-tick="' + it.id + '" aria-pressed="' + done + '" aria-label="Done: ' + esc(plain(it.t)) + '">' + CHECK_SVG + '</button>' +
-    '<div class="body">' + title + (hasD ? '<p class="d" id="d-' + it.id + '"' + (open ? '' : ' hidden') + '>' + it.d + '</p>' : '') + (extra || '') + '</div></li>';
+    '<button type="button" class="tick" data-tick="' + it.id + '" aria-pressed="' + done + '" aria-label="Done: ' + label + '">' + CHECK_SVG + '</button>' +
+    '<div class="body">' + title + (hasD ? '<p class="d" id="d-' + it.id + '"' + (open ? '' : ' hidden') + '>' + it.d + '</p>' : '') + (opts.extra || '') + '</div>' +
+    (opts.del ? '<button type="button" class="del" data-del="' + it.id + '" aria-label="Remove ' + label + '">' + TRASH_SVG + '</button>' : '') +
+    '</li>';
 }
 
-/* ================= TODAY ================= */
-function heroState(n) {
+/* ================= HOME ================= */
+function countState(n) {
   var t = n.getTime();
-  if (t < T.depart) {
-    var ms = T.depart - t, d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4);
-    if (d >= 1) return { big: String(d), unit: d === 1 ? 'day' : 'days', sub: 'and ' + plural(h, 'hour', 'hours') + ' until take-off' };
-    if (h >= 1) return { big: String(h), unit: h === 1 ? 'hour' : 'hours', sub: 'and ' + m + ' min until take-off from Gatwick' };
-    return { big: String(m), unit: 'min', sub: 'until take-off from Gatwick' };
-  }
-  if (t < T.landUVF) return { big: 'In the air', word: true, sub: 'Landing at Hewanorra at 17:20 St Lucia time' };
+  if (t < T.depart) return { to: T.depart, lbl: 'Until take-off from Gatwick · Mon 14 Dec, 12:15' };
+  if (t < T.landUVF) return { to: T.landUVF, lbl: 'In the air · landing at Hewanorra 17:20 St Lucia time' };
   if (t < T.leaveUVF) {
     var day = Math.round((Date.parse(zoneKey(n, SLU_TZ)) - Date.parse('2026-12-14')) / 864e5) + 1;
-    return day >= 9 ? { big: 'Day 9', word: true, sub: 'Last day. Transfer pickup at 15:30' } : { big: 'Day ' + day, word: true, sub: 'of 9 in St Lucia' };
+    return { word: 'Day ' + Math.min(Math.max(day, 1), 9) + ' of 9', sub: day >= 9 ? 'Last day. Check out at 12:00, transfer pickup at 15:30.' : 'Flight home in ' + Math.ceil((T.leaveUVF - t) / 864e5) + ' days' };
   }
-  if (t < T.landLGW) return { big: 'Homeward', word: true, sub: 'Landing at Gatwick at 07:35' };
-  return { big: 'Home', word: true, sub: 'Welcome back' };
+  if (t < T.landLGW) return { to: T.landLGW, lbl: 'Flying home · landing at Gatwick 07:35' };
+  return { word: 'Welcome home', sub: 'Hope it was amazing.' };
+}
+function countHTML() {
+  var c = countState(now());
+  if (c.word) return '<p class="cd-word">' + c.word + '</p><p class="cd-sub">' + c.sub + '</p>';
+  var ms = Math.max(0, c.to - now().getTime()), s = Math.floor(ms / 1000);
+  var d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), sec = s % 60;
+  return '<p class="lbl">' + c.lbl + '</p><div class="cd" role="timer" aria-live="off">' +
+    '<div><b id="cd-d">' + d + '</b><span>days</span></div><div><b id="cd-h">' + pad(h) + '</b><span>hours</span></div>' +
+    '<div><b id="cd-m">' + pad(m) + '</b><span>mins</span></div><div><b id="cd-s">' + pad(sec) + '</b><span>secs</span></div></div>';
 }
 
-function heroInner() {
-  var h = heroState(now());
-  return '<p class="count' + (h.word ? ' word' : '') + '">' + h.big + (h.unit ? '<span class="unit">' + h.unit + '</span>' : '') + '</p><p class="count-sub">' + h.sub + '</p>';
-}
-
-var firstHero = true;
-function renderToday() {
+function renderHome() {
   var n = now(), today = dateKey(n), flown = n.getTime() >= T.depart;
   var due = [];
   CHECK.forEach(function (g) {
     if (g.date > today) return;
-    if (flown && g.date < TRIPS.out.date) return; // pre-trip tasks stop mattering once you've left
-    g.items.forEach(function (it) { if (!S.ticks[it.id]) due.push({ it: it, g: g, late: g.date < today }); });
+    if (flown && g.date < TRIPS.out.date) return;
+    g.items.forEach(function (it) { if (!D.ticks[it.id]) due.push({ it: it, g: g, late: g.date < today }); });
   });
-  var shown = due.slice(0, 6), more = due.length - shown.length;
-  var all = allCheckItems(), doneAll = countDone(all.map(function (i) { return i.id; }));
-
-  var travelNote = '';
-  if (today === TRIPS.out.date || today === TRIPS.home.date) {
-    var which = today === TRIPS.out.date ? 'out' : 'home';
-    travelNote = '<div class="note gold"><p><b>It’s travel day.</b> Your step-by-step plan is ready.</p><button type="button" class="btn" data-open-trip="' + which + '">Open the travel-day plan</button></div>';
+  var shown = due.slice(0, 5), more = due.length - shown.length;
+  var travel = '';
+  var sluToday = zoneKey(n, SLU_TZ), ukToday = zoneKey(n, UK_TZ);
+  if (ukToday === TRIPS.out.date || sluToday === TRIPS.home.date || ukToday === '2026-12-23') {
+    var which = ukToday === TRIPS.out.date ? 'out' : 'home';
+    travel = '<div class="note gold" style="margin-top:16px"><p><b>It’s travel day.</b> Your timings are ready.</p><button type="button" class="btn" data-open-plan="' + which + '">Open the travel plan</button></div>';
   }
-
-  var html = '<section class="hero"><div class="wrap"><h1>St Lucia</h1><div id="hero-count">' + heroInner() + '</div></div>' +
-    '<svg class="scene' + (firstHero ? ' rise' : '') + '" viewBox="0 0 400 160" aria-hidden="true">' +
-      '<circle class="sun" cx="300" cy="70" r="36" fill="#FCD116"/>' +
-      '<path class="pk" d="M28 140C68 122 92 40 126 26 150 17 168 40 182 70 196 100 214 124 238 140Z" fill="#000"/>' +
-      '<path class="pk pk2" d="M196 140C214 120 232 70 246 46 252 36 262 38 268 52 280 82 290 118 314 140Z" fill="#000"/>' +
-      '<rect x="0" y="137" width="400" height="23" fill="#0D6A93"/><rect x="0" y="135.5" width="400" height="3" fill="#fff"/>' +
-    '</svg></section>' +
-    '<div class="wrap">' +
-      '<div class="clocks"><div class="clock"><b id="clk-uk">' + hhmm(n, UK_TZ) + '</b><span>UK</span></div><div class="clock"><b id="clk-slu">' + hhmm(n, SLU_TZ) + '</b><span>St Lucia, 4 hours behind</span></div></div>' +
-      travelNote +
-      '<section class="section"><h2>Up next</h2><p class="lede">Today, ' + dayLabel(n) + '</p>' +
-        '<ul class="list">' + (shown.length ? shown.map(function (x) {
-          return itemHTML(x.it, '<span class="when' + (x.late ? ' late' : '') + '">' + (x.late ? 'From ' + x.g.day : 'Due today') + '</span>');
-        }).join('') : '<li class="empty">Nothing due today. Enjoy it.</li>') + '</ul>' +
-        '<div class="btn-row"><button type="button" class="btn ghost" data-tab="checklist">' + (more > 0 ? 'See ' + more + ' more in the checklist' : 'Open the checklist') + '</button></div>' +
-        '<p class="meta">' + doneAll + ' of ' + all.length + ' tasks done</p>' +
-      '</section>' +
-      '<section class="section"><h2>Your flights</h2>' +
-        stub('BA2159X', 'Mon 14 Dec', 'LGW', '12:15', 'UVF', '17:20', 'Gatwick South Terminal to Hewanorra, 9 hr 5 min') +
-        stub('BA2158X', 'Tue 22 Dec', 'UVF', '19:20', 'LGW', '07:35', 'Hewanorra to Gatwick South Terminal, landing Wed 23 Dec, 8 hr 15 min') +
-      '</section>' +
-      '<section class="section" id="offline-note">' + offlineNote() + '</section>' +
-    '</div>';
-  firstHero = false;
-  return html;
-}
-
-function stub(fl, date, from, dep, to, arr, foot) {
-  return '<div class="stub"><div class="stub-top"><b>' + fl + '</b><span>' + date + '</span></div>' +
-    '<div class="stub-route"><div><b>' + from + '</b><span>' + dep + '</span></div>' + ROUTE_SVG + '<div class="r"><b>' + to + '</b><span>' + arr + '</span></div></div>' +
-    '<div class="stub-foot">' + foot + '</div></div>';
+  return '<section class="hero"><img src="img/piton.jpg" alt="Petit Piton rising from the sea, St Lucia" fetchpriority="high"><div class="cap"><div class="wrap"><h1>St Lucia</h1><p>14 – 23 December · Secrets, Choc Bay</p></div></div></section>' +
+    '<div class="wrap"><div class="countcard" id="count">' + countHTML() + '</div>' + travel +
+    '<section class="section"><div class="section-h"><h2>Weather at Choc Bay</h2></div><div class="card" id="wx">' + wxHTML() + '</div></section>' +
+    '<section class="section"><div class="clocks"><div class="clock"><b id="clk-slu">' + hhmm(n, SLU_TZ) + '</b><span>St Lucia</span></div><div class="clock"><b id="clk-uk">' + hhmm(n, UK_TZ) + '</b><span>UK, 4 hours ahead</span></div></div></section>' +
+    '<section class="section"><div class="section-h"><h2>Up next</h2><span class="meta" style="margin:0">' + dayLabel(n) + '</span></div>' +
+      '<ul class="list">' + (shown.length ? shown.map(function (x) {
+        return itemHTML(x.it, { raw: true, extra: '<span class="when' + (x.late ? ' late' : '') + '">' + (x.late ? 'From ' + x.g.day : 'Due today') + '</span>' });
+      }).join('') : '<li class="empty">Nothing due today. Enjoy it.</li>') + '</ul>' +
+      (more > 0 ? '<div class="btn-row"><button type="button" class="btn ghost" data-go-plan="todo">See ' + more + ' more</button></div>' : '') +
+    '</section>' +
+    '<section class="section"><h2>Quick access</h2><div class="tiles">' +
+      '<button type="button" class="tile" data-money>' + I.money + '<b>Money converter</b><span>EC$, US$ and £</span></button>' +
+      '<button type="button" class="tile" data-go-info="i-hotel">' + I.hotel + '<b>Hotel</b><span>Restaurants, hours and facilities</span></button>' +
+      '<button type="button" class="tile" data-go-explore="x-exc">' + I.boat + '<b>Excursions</b><span>Ideas with booking links</span></button>' +
+      '<button type="button" class="tile" data-go-info="i-bookings">' + I.ticket + '<b>Bookings</b><span>References and insurance</span></button>' +
+      '<button type="button" class="tile" data-go-plan="out">' + I.plane + '<b>Travel days</b><span>Every time, door to door</span></button>' +
+      '<button type="button" class="tile" data-go-info="i-contacts">' + I.phone + '<b>Contacts</b><span>Tap to call</span></button>' +
+    '</div></section>' +
+    '<section class="section" id="offline-note">' + offlineNote() + '</section>' +
+    '<p class="foot">Photo: Petit Piton by Jayen466, public domain, via Wikimedia Commons.</p></div>';
 }
 
 var swReady = false;
 function offlineNote() {
-  if (isStandalone()) {
-    return swReady ? '<div class="note"><p><b>Saved on this phone.</b> The app works with no signal or Wi-Fi.</p></div>'
-                   : '<div class="note"><p><b>Saving for offline use…</b> Keep the app open for a moment while you have signal.</p></div>';
-  }
+  if (isStandalone()) return swReady ? '<div class="note"><p><b>Saved on this phone.</b> Works with no signal. Weather and sharing update whenever you’re online.</p></div>' : '<div class="note"><p><b>Saving for offline use…</b> Keep the app open for a moment while you have signal.</p></div>';
   if (isIOS()) return '<div class="note gold"><p><b>Install it on your iPhone.</b> In Safari, tap Share, then Add to Home Screen. Open it once from your home screen while you have signal, and it then works offline.</p></div>';
-  return '<div class="note"><p><b>Use it offline on your phone.</b> Open this page in your phone’s browser and add it to your home screen.</p></div>';
+  return '<div class="note"><p><b>Use it on your phone.</b> Open this page in your phone’s browser and add it to your home screen.</p></div>';
 }
 
-/* ================= CHECKLIST ================= */
-function renderChecklist() {
+/* ---------- weather (Open-Meteo, no key needed) ---------- */
+var WXC = load(KEY_WX, null), wxBusy = false;
+function wxKind(c) {
+  if (c === 0) return ['sun', 'Sunny'];
+  if (c === 1 || c === 2) return ['part', c === 1 ? 'Mostly sunny' : 'Partly cloudy'];
+  if (c === 3) return ['cloud', 'Cloudy'];
+  if (c === 45 || c === 48) return ['cloud', 'Misty'];
+  if (c >= 51 && c <= 57) return ['rain', 'Drizzle'];
+  if ((c >= 61 && c <= 67) || (c >= 80 && c <= 82)) return ['rain', c >= 80 ? 'Showers' : 'Rain'];
+  if (c >= 95) return ['storm', 'Thunderstorms'];
+  return ['cloud', 'Cloudy'];
+}
+function wxIcon(k) {
+  var cloud = '<path d="M7 18h10a4 4 0 0 0 .6-8 5.5 5.5 0 0 0-10.6 1.5A3.3 3.3 0 0 0 7 18z"/>';
+  var s = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+  if (k === 'sun') return s + '<circle cx="12" cy="12" r="4.2" fill="currentColor" fill-opacity=".15"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>';
+  if (k === 'part') return s + '<circle cx="8.5" cy="8.5" r="3.2"/><path d="M8.5 2.6v1.2M2.6 8.5h1.2M4.3 4.3l.9.9M12.7 4.3l-.9.9"/><path d="M9 19h8.5a3.4 3.4 0 0 0 .5-6.8 4.7 4.7 0 0 0-9 1.3A2.8 2.8 0 0 0 9 19z" fill="#fff"/></svg>';
+  if (k === 'rain') return s + '<path d="M7 15h10a4 4 0 0 0 .6-8 5.5 5.5 0 0 0-10.6 1.5A3.3 3.3 0 0 0 7 15z"/><path d="M9 18l-1 2.5M13 18l-1 2.5M17 18l-1 2.5"/></svg>';
+  if (k === 'storm') return s + '<path d="M7 15h10a4 4 0 0 0 .6-8 5.5 5.5 0 0 0-10.6 1.5A3.3 3.3 0 0 0 7 15z"/><path d="M12.5 15l-2 3.5h3l-2 3.5"/></svg>';
+  return s + cloud + '</svg>';
+}
+function fetchWx(force) {
+  if (wxBusy) return;
+  if (!force && WXC && Date.now() - WXC.at < 20 * 60e3) return;
+  wxBusy = true;
+  var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + WX.lat + '&longitude=' + WX.lon +
+    '&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,relative_humidity_2m' +
+    '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max,sunset' +
+    '&timezone=America%2FSt_Lucia&forecast_days=16';
+  fetch(url).then(function (r) { return r.ok ? r.json() : Promise.reject(); }).then(function (j) {
+    WXC = { at: Date.now(), j: j }; store(KEY_WX, WXC); wxBusy = false;
+    var el = document.getElementById('wx'); if (el) el.innerHTML = wxHTML();
+  }).catch(function () { wxBusy = false; var el = document.getElementById('wx'); if (el) el.innerHTML = wxHTML(true); });
+}
+function ago(ms) { var m = Math.round(ms / 60e3); if (m < 2) return 'just now'; if (m < 60) return m + ' min ago'; var h = Math.round(m / 60); if (h < 36) return h + ' hr ago'; return Math.round(h / 24) + ' days ago'; }
+function wxHTML(failed) {
+  if (!WXC) return failed ? '<p class="muted">Weather needs a connection. It will appear next time you’re online.</p>' : '<p class="muted">Loading the forecast…</p>';
+  var j = WXC.j, c = j.current || {}, k = wxKind(c.weather_code), dl = j.daily || {}, byDate = {};
+  (dl.time || []).forEach(function (t, i) { byDate[t] = i; });
+  var sluToday = zoneKey(now(), SLU_TZ);
+  var html = '<div class="wx-now">' + wxIcon(k[0]) + '<div><div class="t">' + Math.round(c.temperature_2m) + '°</div></div>' +
+    '<div class="d"><b style="color:var(--ink)">' + k[1] + '</b><br>Feels like ' + Math.round(c.apparent_temperature) + '° · Wind ' + Math.round(c.wind_speed_10m) + ' km/h' + (c.relative_humidity_2m != null ? '<br>Humidity ' + c.relative_humidity_2m + '%' : '') + '</div></div>';
+  html += '<p class="meta" style="margin-top:14px"><b style="color:var(--ink)">Your 9 days</b> · scroll for more</p><div class="wx-days">';
+  var missing = 0;
+  TRIP_DAYS.forEach(function (d) {
+    var i = byDate[d], lbl = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', timeZone: 'UTC' }).format(new Date(d + 'T12:00:00Z'));
+    if (i == null) { missing++; html += '<div class="wx-day na"><b>' + lbl + '</b><span style="display:block;margin-top:14px">Not yet</span></div>'; return; }
+    var kk = wxKind(dl.weather_code[i]);
+    html += '<div class="wx-day' + (d === sluToday ? ' today' : '') + '"><b>' + lbl + '</b>' + wxIcon(kk[0]) +
+      '<span class="hi">' + Math.round(dl.temperature_2m_max[i]) + '°</span> <span class="lo">' + Math.round(dl.temperature_2m_min[i]) + '°</span>' +
+      '<span class="rain">' + (dl.precipitation_probability_max[i] != null ? dl.precipitation_probability_max[i] + '% rain' : '') + '</span></div>';
+  });
+  html += '</div><p class="wx-foot">' + (missing ? 'Forecasts reach 16 days ahead, so the rest fill in day by day. ' : '') +
+    'Updated ' + ago(Date.now() - WXC.at) + (failed ? ' (offline)' : '') + '. Open-Meteo.</p>';
+  return html;
+}
+
+/* ================= PLAN ================= */
+function renderPlan() {
+  var html = '<div class="wrap"><header class="page-h"><h1>Plan</h1>' +
+    '<div class="seg" role="group" aria-label="Choose a plan">' +
+      [['todo', 'To-do', 'Before and during'], ['out', 'Going out', 'Mon 14 Dec'], ['home', 'Coming home', 'Tue 22 Dec']].map(function (x) {
+        return '<button type="button" data-plan="' + x[0] + '" aria-pressed="' + (S.plan === x[0]) + '">' + x[1] + '<small>' + x[2] + '</small></button>';
+      }).join('') + '</div></header>';
+  if (S.plan === 'todo') html += todoHTML(); else html += travelHTML(S.plan);
+  return html + '</div>';
+}
+function todoHTML() {
   var today = dateKey(now()), all = allCheckItems(), done = countDone(all.map(function (i) { return i.id; }));
-  var html = '<header class="page-h"><div class="wrap"><h1>Checklist</h1><p class="meta">' + done + ' of ' + all.length + ' done. Tap a task for how to do it.</p>' + barHTML(done, all.length) + '</div></header><div class="wrap">';
+  var html = '<p class="meta">' + done + ' of ' + all.length + ' done · tap a task for details · ' + syncBadge() + '</p>' + barHTML(done, all.length);
   CHECK.forEach(function (g) {
     var ids = g.items.map(function (i) { return i.id; }), gd = countDone(ids), complete = gd === ids.length;
     var collapsed = S.open['grp-' + g.id] === undefined ? complete : !S.open['grp-' + g.id];
-    html += '<section class="group" id="' + g.id + '">' +
+    html += '<section class="group">' +
       '<button type="button" class="g-head" data-group="' + g.id + '" aria-expanded="' + !collapsed + '">' +
         '<span><span class="g-day">' + g.day + '</span><span class="g-title">' + g.title + '</span></span>' +
-        '<span class="g-r">' + (g.date === today ? '<span class="pill">Today</span>' : '') +
-        '<span class="g-count">' + gd + '/' + ids.length + '</span></span></button>' +
-      (collapsed ? '<p class="g-done">' + (complete ? 'All done. Tap the heading to see these tasks.' : 'Tap the heading to show these tasks.') + '</p>'
-                 : '<ul class="list">' + g.items.map(function (it) { return itemHTML(it); }).join('') + '</ul>') +
+        '<span class="g-r">' + (g.date === today ? '<span class="pill">Today</span>' : '') + '<span class="g-count">' + gd + '/' + ids.length + '</span>' + CHEV_SVG + '</span></button>' +
+      (collapsed ? '<p class="g-done">' + (complete ? 'All done.' : 'Tap to show.') + '</p>' : '<ul class="list">' + g.items.map(function (it) { return itemHTML(it, { raw: true }); }).join('') + '</ul>') +
       '</section>';
   });
-  return html + '</div>';
+  return html;
 }
-
-/* ================= TRAVEL DAY ================= */
-function renderTravel() {
-  var trip = TRIPS[S.trip] || TRIPS.out, n = now().getTime();
-  var steps = []; trip.zones.forEach(function (z) { z.steps.forEach(function (s) { steps.push(s); }); });
-  var nextId = null;
-  var first = Date.parse(trip.date + 'T00:00:00Z') - 12 * 36e5, last = Date.parse(trip.date + 'T00:00:00Z') + 60 * 36e5;
-  if (n > first && n < last) { for (var i = 0; i < steps.length; i++) { if (steps[i].at && Date.parse(steps[i].at) > n) { nextId = steps[i].id; break; } } }
-  var html = '<header class="page-h"><div class="wrap"><h1>Travel day</h1><p class="meta">Step by step for both flights. Tick each step as you go.</p>' +
-    '<div class="seg" role="group" aria-label="Choose a journey">' +
-      ['out', 'home'].map(function (k) { return '<button type="button" data-trip="' + k + '" aria-pressed="' + (S.trip === k) + '"><b>' + TRIPS[k].label + '</b><span>' + TRIPS[k].sub + '</span></button>'; }).join('') +
-    '</div></div></header><div class="wrap">';
+function travelHTML(which) {
+  var trip = TRIPS[which], n = now().getTime(), steps = [];
+  trip.zones.forEach(function (z) { z.steps.forEach(function (s) { steps.push(s); }); });
+  var nextId = null, first = Date.parse(trip.date + 'T00:00:00Z') - 12 * 36e5, last = Date.parse(trip.date + 'T00:00:00Z') + 60 * 36e5;
+  if (n > first && n < last) for (var i = 0; i < steps.length; i++) { if (Date.parse(steps[i].at) > n) { nextId = steps[i].id; break; } }
+  var html = which === 'home' ? leaveHTML() : '';
   trip.zones.forEach(function (z) {
     html += '<h2 class="zone">' + z.name + '<span>' + z.sub + '</span></h2><ol class="tl">';
     z.steps.forEach(function (s) {
-      var done = !!S.ticks[s.id];
+      var done = !!D.ticks[s.id];
       html += '<li class="step' + (done ? ' done' : '') + (s.id === nextId ? ' next' : '') + '">' +
-        '<span class="time">' + s.time + '</span>' +
-        '<span class="rail"><button type="button" class="tick" data-tick="' + s.id + '" aria-pressed="' + done + '" aria-label="Done: ' + esc(s.t) + '">' + CHECK_SVG + '</button></span>' +
-        '<div class="body"><button type="button" class="t" data-tick="' + s.id + '">' + s.t + (s.id === nextId ? '<span class="pill nextpill">Next</span>' : '') + '</button>' +
+        '<span class="time">' + s.time + (s.note ? '<small>' + s.note + '</small>' : '') + '</span>' +
+        '<span><button type="button" class="tick" data-tick="' + s.id + '" aria-pressed="' + done + '" aria-label="Done: ' + esc(s.t) + '">' + CHECK_SVG + '</button></span>' +
+        '<div class="body"><button type="button" class="t" data-tick="' + s.id + '">' + s.t + (s.id === nextId ? ' <span class="pill">Next</span>' : '') + '</button>' +
         (s.d ? '<p class="d">' + s.d + '</p>' : '') + '</div></li>';
     });
     html += '</ol>';
   });
-  return html + '</div>';
+  return html;
+}
+function leaveHTML() {
+  var ids = LEAVE.map(function (x) { return x[0]; }), d = countDone(ids);
+  return '<div class="card" style="margin-top:18px"><div class="section-h" style="margin-bottom:0"><h3>Leaving the hotel</h3><span class="meta" style="margin:0">' + d + '/' + ids.length + '</span></div>' +
+    '<p class="meta">Before you check out at 12:00.</p><ul class="list">' + LEAVE.map(function (x) { return itemHTML({ id: x[0], t: x[1], d: x[2] }); }).join('') + '</ul></div>';
 }
 
 /* ================= PACKING ================= */
+function packItems(who, sec) {
+  var base = PACK[who].secs.filter(function (s) { return s.id === sec; })[0];
+  var items = base.items.filter(function (i) { return !D.hidden[i[0]]; }).map(function (i) { return { id: i[0], t: i[1], key: i[2] === 1, d: i[3] ? esc(i[3]) : '' }; });
+  var adds = [];
+  for (var id in D.adds) { var a = D.adds[id]; if (a && a.who === who && a.sec === sec && typeof a.t === 'string') adds.push({ id: id, t: a.t, ts: a.ts || 0, added: true }); }
+  adds.sort(function (x, y) { return x.ts - y.ts; });
+  return items.concat(adds);
+}
 function renderPacking() {
-  var list = PACK.filter(function (p) { return p.id === S.pack; })[0] || PACK[0];
-  var allIds = []; PACK.forEach(function (p) { p.items.forEach(function (i) { allIds.push(i[0]); }); });
-  var done = countDone(allIds);
-  var html = '<header class="page-h"><div class="wrap"><h1>Packing</h1><p class="meta">' + done + ' of ' + allIds.length + ' packed</p>' + barHTML(done, allIds.length) +
-    '<div class="chips" role="group" aria-label="Choose a list">' + PACK.map(function (p) {
-      var ids = p.items.map(function (i) { return i[0]; });
-      return '<button type="button" class="chip" data-pack="' + p.id + '" aria-pressed="' + (p.id === list.id) + '">' + p.name + ' <small>' + countDone(ids) + '/' + ids.length + '</small></button>';
-    }).join('') + '</div></div></header><div class="wrap">' +
-    '<p class="list-note">' + list.note + '</p>' +
-    '<ul class="list">' + list.items.map(function (i) { return itemHTML({ id: i[0], t: i[1] }); }).join('') + '</ul>' +
-    '<div class="btn-row"><button type="button" class="btn ghost" data-reset="' + list.id + '">Untick this list</button></div>' +
-    '<p class="meta">Untick a list when you repack for the flight home.</p></div>';
-  return html;
+  var who = PACK[S.who] ? S.who : 'ben', p = PACK[who];
+  var all = []; p.secs.forEach(function (s) { packItems(who, s.id).forEach(function (i) { all.push(i.id); }); });
+  var done = countDone(all), edit = !!S.packEdit;
+  var html = '<div class="wrap"><header class="page-h"><div class="section-h" style="margin:0"><h1>Packing</h1><button type="button" class="btn ghost small" data-edit>' + (edit ? 'Done' : 'Edit') + '</button></div>' +
+    '<div class="seg" role="group" aria-label="Whose list">' + ['ben', 'sophia'].map(function (k) {
+      var ids = []; PACK[k].secs.forEach(function (s) { packItems(k, s.id).forEach(function (i) { ids.push(i.id); }); });
+      return '<button type="button" data-who="' + k + '" aria-pressed="' + (who === k) + '">' + PACK[k].name + '<small>' + countDone(ids) + ' of ' + ids.length + ' packed</small></button>';
+    }).join('') + '</div>' + barHTML(done, all.length) +
+    '<p class="meta">' + syncBadge() + (SYNC_DB && CODE ? ' · ticks and new items appear on both phones' : '') + '</p></header>';
+  p.secs.forEach(function (s) {
+    var items = packItems(who, s.id), ids = items.map(function (i) { return i.id; });
+    html += '<section class="pk-sec"><h3>' + s.name + (s.note ? ' <small>' + s.note + '</small>' : '') + '<small>' + countDone(ids) + '/' + ids.length + '</small></h3>' +
+      '<ul class="list">' + (items.length ? items.map(function (i) {
+        return itemHTML(i, { del: edit, tag: i.key ? '<span class="tag key">Key</span>' : (i.added ? '<span class="tag">Added</span>' : '') });
+      }).join('') : '<li class="empty">Nothing here yet.</li>') + '</ul>' +
+      '<form class="add" data-add="' + who + ':' + s.id + '"><label class="visually-hidden" for="add-' + s.id + '">Add to ' + p.name + '’s ' + s.name.toLowerCase() + '</label>' +
+      '<input id="add-' + s.id + '" name="t" maxlength="140" placeholder="Add to ' + s.name.toLowerCase() + '…" autocomplete="off" enterkeyhint="done"><button class="btn" type="submit">Add</button></form></section>';
+  });
+  html += '<div class="btn-row" style="margin-top:22px"><button type="button" class="btn ghost" data-untick="' + who + '">Untick ' + p.name + '’s list</button></div>' +
+    '<p class="meta">Untick before you repack for the flight home.' + (edit ? ' Removing a built-in item hides it on both phones.' : ' Tap Edit to remove items.') + '</p>';
+  if (D.hidden && Object.keys(D.hidden).length && edit) html += '<div class="btn-row"><button type="button" class="btn ghost small" data-restore>Restore removed built-in items</button></div>';
+  return html + '</div>';
+}
+
+/* ================= EXPLORE ================= */
+function renderExplore() {
+  var jumps = [['x-exc', 'Excursions'], ['x-events', 'While you’re there'], ['x-try', 'Food to try'], ['x-around', 'Around the island']];
+  var favs = EXCURSIONS.filter(function (e) { return D.ticks['fav-' + e.id]; });
+  var html = '<div class="wrap"><header class="page-h"><h1>Explore</h1><p class="lede">Ideas for your 9 days. Tap “Interested” to shortlist an excursion on both phones.</p>' +
+    '<div class="jump">' + jumps.map(function (j) { return '<button type="button" class="chip" data-jump="' + j[0] + '">' + j[1] + '</button>'; }).join('') + '</div></header>';
+  if (favs.length) html += '<div class="note gold" style="margin-top:16px"><b>Your shortlist:</b> ' + favs.map(function (e) { return esc(e.name); }).join(' · ') + '</div>';
+  html += '<section class="section" id="x-exc"><h2>Excursions</h2>' + EXCURSIONS.map(function (e) {
+    var on = !!D.ticks['fav-' + e.id];
+    return '<article class="exc' + (e.feature ? ' feature' : '') + '"><div class="top"><div><h3>' + esc(e.name) + '</h3><p class="meta" style="margin-top:2px">' + esc(e.by) + (e.feature ? ' · <b style="color:var(--accent)">Top pick</b>' : '') + '</p></div>' +
+      '<button type="button" class="star" data-fav="' + e.id + '" aria-pressed="' + on + '">' + STAR_SVG + (on ? 'Interested' : 'Interested?') + '</button></div>' +
+      '<div class="facts">' + e.facts.map(function (f) { return '<span>' + esc(f) + '</span>'; }).join('') + '</div>' +
+      '<p>' + esc(e.d) + '</p>' + (e.list ? '<ul>' + e.list.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul>' : '') +
+      '<div class="btn-row">' + e.links.map(function (l, i) { return '<a class="btn small' + (i ? ' ghost' : '') + '" href="' + l[1] + '"' + EXT + '>' + l[0] + '</a>'; }).join('') + '</div></article>';
+  }).join('') + '<p class="meta">Prices are “from” prices per person on the operators’ sites, checked 6 December 2026. Give Secrets St. Lucia, Choc Bay, as your pickup hotel. The resort’s tour desk can book these too.</p></section>';
+  html += '<section class="section" id="x-events"><h2>While you’re there</h2><div>' + EVENTS.map(function (e) {
+    return '<div class="ev"><div class="date"><b>' + e.dd + '</b>' + e.mm + '</div><div><h3>' + esc(e.t) + '</h3><p>' + esc(e.d) + (e.link ? ' <a href="' + e.link + '"' + EXT + '>More</a>' : '') + '</p></div></div>';
+  }).join('') + '</div></section>';
+  html += '<section class="section" id="x-try"><h2>Food and drink to try</h2><dl class="rows card">' + TRY.map(function (t) { return row(t[0], t[1]); }).join('') + '</dl></section>';
+  html += '<section class="section" id="x-around"><h2>Around the island</h2><dl class="rows card">' + AROUND.map(function (t) { return row(t[0], esc(t[1]) + (t[2] ? ' <a href="' + t[2] + '"' + EXT + '>More</a>' : '')); }).join('') + '</dl></section>';
+  return html + '</div>';
 }
 
 /* ================= INFO ================= */
 function renderInfo() {
-  var jumps = [['i-bookings', 'Bookings'], ['i-contacts', 'Contacts'], ['i-hotel', 'Flights and hotel'], ['i-island', 'On the island'], ['i-money', 'Money'], ['i-excursion', 'Excursion'], ['i-home', 'Coming home']];
-  var html = '<header class="page-h"><div class="wrap"><h1>Info</h1><p class="meta">Everything here works offline.</p>' +
-    '<div class="chips">' + jumps.map(function (j) { return '<button type="button" class="chip" data-jump="' + j[0] + '">' + j[1] + '</button>'; }).join('') + '</div></div></header><div class="wrap">';
+  var jumps = [['i-bookings', 'Bookings'], ['i-contacts', 'Contacts'], ['i-hotel', 'Hotel'], ['i-taxis', 'Taxis'], ['i-care', 'Take care'], ['i-share', 'Sharing']];
+  var html = '<div class="wrap"><header class="page-h"><h1>Info</h1><div class="jump">' + jumps.map(function (j) { return '<button type="button" class="chip" data-jump="' + j[0] + '">' + j[1] + '</button>'; }).join('') + '</div></header>';
 
-  html += '<section class="section" id="i-bookings"><h2>My bookings</h2><p class="lede">Type each reference once. They’re saved on this phone only, never online.</p><div class="fields">' +
-    REFS.map(function (r) {
-      var v = S.refs[r.k] || '';
-      return '<div class="field"><label for="ref-' + r.k + '">' + r.label + '</label><input id="ref-' + r.k + '" data-ref="' + r.k + '" value="' + esc(v) + '" placeholder="Tap to add" autocomplete="off" autocapitalize="characters" spellcheck="false"><button type="button" class="copy" data-copy="' + r.k + '"' + (v ? '' : ' disabled') + '>Copy</button></div>';
-    }).join('') + '</div></section>';
+  html += '<section class="section" id="i-bookings"><div class="section-h"><h2>Bookings</h2>' + syncBadge() + '</div>' +
+    '<p class="lede" style="margin-bottom:12px">' + (SYNC_DB && CODE ? 'Type each one once: it appears on both phones. Stored privately under your trip code, never in the app’s public code.' : 'Type each one once. Saved on this phone, never in the app’s public code.') + '</p><div class="fields">' +
+    REFS.map(function (r) { return field(r.k, r.label, 'characters'); }).join('') + '</div>' +
+    INS.map(function (x) {
+      var tel = D.refs[x.tel] || '';
+      return '<p class="who">Travel insurance · ' + x.who + '</p><div class="fields">' + field(x.p, 'Policy number', 'characters') + field(x.tel, '24-hour emergency number', 'off', 'tel') +
+        (tel ? '<a class="btn ghost small" style="justify-self:start" href="tel:' + esc(tel.replace(/[^0-9+]/g, '')) + '">' + PHONE_SVG.replace('<svg', '<svg width="16" height="16"') + 'Call ' + x.who + '’s insurer</a>' : '') + '</div>';
+    }).join('') + '</section>';
 
-  html += '<section class="section" id="i-contacts"><h2>Contacts</h2><p class="lede">Tap a number to call it.</p><div class="calls">' +
-    CONTACTS.map(function (c) { return '<a class="call' + (c.sos ? ' sos' : '') + '" href="tel:' + c.tel + '"><span class="ic">' + PHONE_SVG + '</span><span><b>' + c.name + '</b><span class="num">' + c.show + '</span><span>' + c.note + '</span></span></a>'; }).join('') +
+  html += '<section class="section" id="i-contacts"><h2>Contacts</h2><div class="calls">' +
+    CONTACTS.map(function (c) { return '<a class="call' + (c.sos ? ' sos' : '') + '" href="tel:' + c.tel + '"><span class="ic">' + PHONE_SVG + '</span><span><b>' + c.name + '</b><span class="num">' + c.show + '</span><small>' + c.note + '</small></span></a>'; }).join('') +
     '</div></section>';
 
-  html += '<section class="section" id="i-hotel"><h2>Flights and hotel</h2><dl class="rows">' +
-    row('Flight out', 'Mon 14 Dec, BA2159X. Gatwick South Terminal 12:15, landing at Hewanorra 17:20 St Lucia time.') +
-    row('Flight home', 'Tue 22 Dec, BA2158X. Hewanorra 19:20, landing at Gatwick South Terminal 07:35 on Wed 23 Dec.') +
-    row('Bags, each', 'One 23 kg hold bag, a cabin bag up to 56 × 45 × 25 cm, and a small bag up to 40 × 30 × 15 cm.') +
-    row('Hotel', 'Secrets St. Lucia Resort & Spa, Choc Bay, Castries. Deluxe Room with King Bed and Swim Out, all-inclusive, 8 nights. Wi-Fi and tips on food and drink are included.') +
-    row('Airport transfers', 'Private taxi both ways with Suntransfers, about 1 hr 20 min. On arrival, go to the SLSPA Welcome Desk. Going home, pickup is 15:30 on Tue 22 Dec.') +
-    row('Plugs', 'UK-style 3-pin sockets at 230V: your chargers, MacBook and hair tools fit without an adapter.') +
-    row('Weather', 'Highs of 29°C, lows of 23°C, sea 28°C. Short showers on about 18 days a month. Very high UV.') +
-    '</dl><h3 style="margin-top:24px">Restaurant dress codes</h3><dl class="rows">' +
-    row('Casual Elegance', 'Dinner at Himitsu, Morgan’s Pier, Portofino, Oceana and Seaside Grill. Men: long trousers and a collared or short-sleeve dress shirt, trainers or dress sandals. No flip-flops or sleeveless tops.') +
-    row('Casual', 'Market Café buffet, Barefoot Grill, Coco Café and the lobby bar. Long shorts with trainers or sandals. Women wear a cover-up over swimwear; no sleeveless tops for men.') +
-    row('Beach Casual', 'Barracuda pool and beach bar, Manatees swim-up bar. Swimwear and flip-flops are fine.') +
-    '</dl></section>';
-
-  html += '<section class="section" id="i-island"><h2>On the island</h2><dl class="rows">' +
-    row('Sun', 'Use SPF 30–50, reapply every 2 hours and after swimming, and stay in the shade around midday.') +
-    row('Mosquitoes', 'Dengue, chikungunya and Zika are present, and the dengue mosquito bites in the daytime. Put DEET repellent on after your sun cream.') +
-    row('Drinks', 'Have water between cocktails. Heat and free drinks dehydrate you fast.') +
-    row('Sea', 'Currents can be strong, and not every beach has lifeguards or warning flags. Swim where others swim.') +
-    row('Valuables', 'Don’t leave drinks unattended or show off jewellery. Avoid isolated areas, including beaches, after dark.') +
-    row('Taxis', 'Use licensed taxis only. They aren’t metered, so agree the fare and currency before setting off; reception can call one.') +
-    row('Laws', 'Camouflage clothing is illegal for everyone, and drug penalties are severe.') +
-    row('Phones', 'Keep data roaming off unless you’ve bought a pass, and use the resort Wi-Fi.') +
-    '</dl><h3 style="margin-top:24px">Running and the gym</h3><dl class="rows">' +
-    row('When', 'At first light: the sun rises at about 6:20am and it heats up quickly after that. Jet lag helps, as you’ll wake early anyway.') +
-    row('Where', 'Secrets has a jogging trail and a fitness centre. Roads outside are narrow and often unlit, with blind corners and fast minibuses, so stick to the trail, the beach or the treadmill.') +
-    row('Pace', 'Heat and humidity make every run harder. Run by effort, not your usual pace, and keep the first run short after the flight.') +
-    row('Fluids', 'Drink before you set off, carry water, and take an electrolyte tablet afterwards.') +
-    row('Safety', 'Wear sun cream and DEET even at dawn, take your phone, tell Sophia your route, and avoid isolated beaches while it’s still dark.') +
-    '</dl><h3 style="margin-top:24px">Worth doing nearby</h3><dl class="rows">' +
-    row('Gros Islet Friday Street Party', 'Friday 18 December from sunset. Street barbecues, Piton beer, music and DJs into the early hours. Go by taxi and take little cash.') +
-    row('Rodney Bay Village', 'The north’s main area for restaurants, bars and the marina, a short taxi ride from Choc Bay.') +
-    '</dl></section>';
-
-  html += '<section class="section" id="i-money"><h2>Money</h2><p class="lede">Type in any box to convert.</p>' +
-    '<div class="conv">' +
-      '<div class="cv"><label for="cv-gbp">£</label><input id="cv-gbp" data-cv="gbp" inputmode="decimal" autocomplete="off"></div>' +
-      '<div class="cv"><label for="cv-usd">US$</label><input id="cv-usd" data-cv="usd" inputmode="decimal" autocomplete="off"></div>' +
-      '<div class="cv"><label for="cv-xcd">EC$</label><input id="cv-xcd" data-cv="xcd" inputmode="decimal" autocomplete="off"></div>' +
-    '</div>' +
-    '<p class="rate"><label for="cv-rate">£1 buys US$</label><input id="cv-rate" data-rate inputmode="decimal" value="' + esc(S.rate) + '"><span>(5 Dec 2026). EC$2.70 to US$1 is fixed.</span></p>' +
+  html += '<section class="section" id="i-hotel"><h2>Secrets St. Lucia Resort &amp; Spa</h2>' +
+    '<div class="card soft"><dl class="rows">' +
+      row('Address', 'Choc Bay, Gros Islet, St Lucia. Adults only, all-inclusive.') +
+      row('Your room', 'Deluxe Room with King Bed and Swim Out, 8 nights, 14 to 22 December.') +
+      row('Check-in and check-out', 'Check-in from 15:00. Check-out by 12:00. Ask about late check-out the day before.') +
+      row('Included', 'All meals and drinks, free minibar, Wi-Fi throughout, and tips on food and drink. Spa treatments cost extra.') +
+    '</dl></div>' +
+    '<h3 style="margin:22px 0 4px">Restaurants</h3><p class="meta">No reservations needed except the teppanyaki tables. Not every restaurant opens every night: check the daily schedule.</p>' +
     '<dl class="rows">' +
-    row('What to carry', 'US dollars are often accepted. Small notes ($1, $5, $10, $20) cover drivers, guides and the street party.') +
-    row('Tips', 'Included for food and drink at Secrets. Tip excursion guides and drivers if you’re happy.') +
-    row('Tourism levy', 'The hotel may charge US$6 per person per night (US$96 for your stay) if it isn’t already in your package.') +
-    row('Cards', 'When a card machine offers pounds or local currency, choose local currency.') +
+      row('Market Café', 'International buffet. Breakfast 07:00–11:00, lunch 12:30–15:30.') +
+      row('Coco Café', 'Coffee, cakes and snacks, 07:00–20:00.') +
+      row('L’Creperie', 'French pastries and crêpes, open 24 hours.') +
+      row('Barefoot Grill', 'Poolside lunch, 11:30–17:00.') +
+      row('Himitsu', 'Pan-Asian and hibachi. Dinner 18:00–22:30. Book a teppanyaki table early in your stay.') +
+      row('Morgan’s Pier', 'Seaside French. Dinner 18:00–22:45.') +
+      row('Seaside Grill', 'Steakhouse by the beach. Dinner 18:00–22:30.') +
+      row('Oceana', 'Seafood by the beach. Dinner 18:00–22:30.') +
+      row('Portofino', 'Italian, indoor and outdoor seating. Dinner until 22:30.') +
+      row('Bars', 'Seven bars, including pool bars, a beach bar and the Manatees swim-up bar.') +
+    '</dl>' +
+    '<h3 style="margin:22px 0 4px">Facilities</h3><dl class="rows">' +
+      row('Pools and beach', 'Three pools, a hot tub and a private beach with loungers, umbrellas and towels.') +
+      row('On the water', 'Kayaks, snorkelling and sailing.') +
+      row('Spa', 'Massages, body treatments and facials, plus sauna, steam room and hair salon.') +
+      row('Fitness', '24-hour gym, yoga classes, pickleball and beach volleyball.') +
+      row('Evenings', 'Live shows, concerts and karaoke.') +
+      row('Also', 'Tour desk and concierge, gift shop, 24-hour front desk, luggage storage after check-out.') +
+    '</dl>' +
+    '<h3 style="margin:22px 0 4px">Good to know</h3><dl class="rows">' +
+      row('Smoking', 'Rooms are non-smoking. Use the designated smoking areas.') +
+      row('Room service', 'Limited hours. Ask the front desk for times.') +
+      row('Safe', 'There’s a safe in your room, and a safe-deposit box at the front desk.') +
+      row('Hours', 'Restaurant and bar hours change with how busy the resort is.') +
+    '</dl><p class="meta">From the resort’s listings with tour operators. Hyatt’s own pages couldn’t be read, so check hours on arrival. <a href="https://www.hyatt.com/secrets/en-US/smbsl-secrets-saint-lucia-resort-and-spa"' + EXT + '>Resort website</a></p></section>';
+
+  html += '<section class="section" id="i-taxis"><h2>Taxis you can trust</h2><dl class="rows">' +
+    row('Licensed taxis', 'Look for a light blue number plate starting with <b>TX</b>. Only use those.') +
+    row('Easiest option', 'Ask Secrets’ front desk or concierge to call one, and agree when they’ll collect you for the return.') +
+    row('Agree the fare first', 'Taxis aren’t metered. Agree the price, and whether it’s in EC$ or US$, before you get in.') +
+    row('Allez app', 'St Lucia’s own ride-hailing app, with the fare shown up front. <a href="https://www.wiallez.com/"' + EXT + '>wiallez.com</a>') +
+    row('Minibuses', 'Green plates starting with M, EC$2.50–8 a ride. Cheap but packed and fast. Fine by day; take a taxi at night.') +
+    row('Airport transfers', 'Already booked with Suntransfers both ways. Don’t take a different taxi without calling them first.') +
+    '</dl><p class="meta"><a href="https://www.stlucia.org/en_UK/plan-your-trip/getting-around/"' + EXT + '>St Lucia Tourism: getting around</a></p></section>';
+
+  html += '<section class="section" id="i-care"><h2>Things to watch out for</h2>' +
+    '<div class="note warn"><p><b>Sophia’s allergy.</b> Keep two EpiPens with her at all times, including on excursions and at the beach. Tell the waiter at every meal. If she has a reaction, use the EpiPen, then call 911 and the front desk.</p></div><dl class="rows">' +
+    row('Manchineel trees', 'Some beaches have these: small green apples, and sap that burns skin. Don’t touch them or shelter under them in the rain. They’re often marked with red paint or a sign.') +
+    row('Beach sellers and “guides”', 'Some can be persistent. A polite, firm “no thank you” works. Agree any price before accepting anything.') +
+    row('Roads', 'Traffic drives on the left. Roads are narrow with few pavements, so take care walking.') +
+    row('Cash machines', 'Use ones inside a bank or the resort.') +
+    row('Cruise-ship days', 'Castries and the big sights get busy when ships are in. Go early.') +
     '</dl></section>';
 
-  html += '<section class="section" id="i-excursion"><h2>Excursion</h2>' +
-    '<div class="feature"><h3>Pitons and Soufrière catamaran day</h3><p class="muted">Sea Spray. Recommended.</p>' +
-      '<p class="price">About £223 for two</p><p class="muted">£112 each on Expedia UK, or US$145 each booked direct. 8 hours, from about 08:30.</p>' +
-      '<ul><li>Sail past Marigot Bay and the Pitons</li><li>Mud bath at the drive-in volcano</li><li>Toraille Waterfall</li><li>Creole buffet lunch, snorkel stop and open bar</li><li>Pickup from northern hotels included</li></ul>' +
-      '<div class="btn-row"><a class="btn" href="https://www.expedia.co.uk/things-to-do/full-day-catamaran-cruise-tour-to-soufriere.a272203.activity-details"' + EXT + '>Book on Expedia UK</a><a class="btn ghost" href="https://www.rainforestadventure.com/st-lucia/"' + EXT + '>Book direct</a></div>' +
-    '</div>' +
-    '<dl class="rows">' +
-    row('Rainforest tram and zipline', 'Rainforest Adventures “Ultimate Three”: US$190 for two (about £146) plus transport. 4 hours from 09:00. Closed-toe shoes required.') +
-    row('Horse ride and swim', 'Sandy Hoofs, Gros Islet: £143 for two plus a taxi. 2 hours, beginners welcome, 99 kg rider limit. Add the 2-hour sunset cruise (US$75 each) to fill the budget.') +
-    '</dl><h3 style="margin-top:24px">Before you go on the trip</h3><ul class="plain">' +
-    '<li>Give Secrets St. Lucia, Choc Bay, as your pickup hotel, and confirm the time the day before.</li>' +
-    '<li>Check the cancellation terms before paying: Expedia shows both “free cancellation” and “non-refundable”.</li>' +
-    '<li>Day bag: towel, dark swimwear (the mud stains), water shoes, sun cream, hat, waterproof phone pouch, photo ID and US dollars for tips.</li>' +
-    '<li>Leave silver jewellery at the resort, because the sulphur springs tarnish it.</li></ul></section>';
-
-  html += '<section class="section" id="i-home"><h2>Coming home</h2><dl class="rows">' +
-    row('Duty-free allowance, each', '4 litres of spirits such as rum, 18 litres of wine, 42 litres of beer, 200 cigarettes and £390 of other goods.') +
-    row('Liquids', 'Assume the 100 ml limit at Hewanorra. Pack rum and other liquids in your suitcases, or buy duty-free after security and keep it sealed with the receipt.') +
-    row('At Gatwick', 'ePassport gates, bags, then the green channel if you’re within your allowances. Your lift waits in the South Terminal Short Stay car park.') +
-    '</dl></section>';
-
-  html += '<section class="section"><h2>About this app</h2><p class="lede">Checked on 5 and 6 December 2026. Flight times can change, so reconfirm 48 hours before each flight. Ticks and booking references stay on this phone.</p>' +
-    '<ul class="sources">' +
-    src('FCDO travel advice: St Lucia', 'https://www.gov.uk/foreign-travel-advice/st-lucia') +
-    src('St Lucia immigration form', 'https://www.stlucia.org/en/entry') +
-    src('TravelHealthPro: St Lucia', 'https://travelhealthpro.org.uk/countries/st-lucia') +
-    src('British Airways at Gatwick', 'https://www.britishairways.com/content/information/airport-information/london-gatwick') +
-    src('Gatwick security', 'https://www.gatwickairport.com/security.html') +
-    src('Gatwick drop-off and pick-up', 'https://www.gatwickairport.com/To_and_From_the_Airport') +
-    src('Secrets St. Lucia restaurants and dress codes', 'https://hyattinclusivecollection.com/en/resorts-hotels/secrets/st-lucia/st-lucia-resort-spa/dining-drinks') +
-    src('UK duty-free allowances', 'https://www.gov.uk/bringing-goods-into-uk-personal-use/arriving-in-Great-Britain') +
-    '</ul></section>';
+  html += '<section class="section" id="i-share"><h2>Sharing between phones</h2>' + shareHTML() + '</section>';
+  html += '<p class="foot">Checked 6 December 2026. Flight times can change: reconfirm 48 hours before each flight.</p>';
   return html + '</div>';
 }
+function field(k, label, cap, type) {
+  var v = D.refs[k] || '';
+  return '<div class="field"><label for="ref-' + k + '">' + label + '</label><div class="ctl"><input id="ref-' + k + '" data-ref="' + k + '" value="' + esc(v) + '" placeholder="Tap to add" autocomplete="off" autocapitalize="' + cap + '" spellcheck="false"' + (type ? ' type="' + type + '" inputmode="tel"' : '') + '><button type="button" class="btn ghost small" data-copy="' + k + '"' + (v ? '' : ' disabled') + '>Copy</button></div></div>';
+}
+function shareHTML() {
+  if (!SYNC_DB) return '<div class="note"><p>Sharing isn’t switched on yet, so ticks, added items and bookings are saved on this phone only.</p></div>';
+  if (!CODE) return '<div class="card"><p>Link both phones with a private trip code. Then packing ticks, added items, the checklist, shortlisted excursions and bookings update live on both.</p>' +
+    '<div class="btn-row"><button type="button" class="btn" data-newcode>Create a trip code</button></div>' +
+    '<p class="meta" style="margin-top:16px">Already have a code from the other phone?</p>' +
+    '<form class="add" data-joincode><label class="visually-hidden" for="joincode">Trip code</label><input id="joincode" name="c" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX" autocapitalize="characters" autocomplete="off" spellcheck="false"><button class="btn" type="submit">Join</button></form></div>';
+  return '<div class="card"><p>' + syncBadge() + '</p><p class="meta">Your trip code. Type it into the other phone (Info, then Sharing) to link it. Keep it private: anyone with it can see your bookings.</p>' +
+    '<p style="font-size:20px;font-weight:600;letter-spacing:.04em;margin-top:10px;word-break:break-all">' + esc(CODE) + '</p>' +
+    '<div class="btn-row"><button type="button" class="btn" data-sharecode>Send to the other phone</button><button type="button" class="btn ghost" data-copycode>Copy</button></div>' +
+    '<div class="btn-row"><button type="button" class="btn ghost small" data-leavecode>Unlink this phone</button></div></div>';
+}
 function row(dt, dd) { return '<div class="row"><dt>' + dt + '</dt><dd>' + dd + '</dd></div>'; }
-function src(name, url) { return '<li><a href="' + url + '"' + EXT + '>' + name + '</a></li>'; }
 
 /* ================= RENDER + EVENTS ================= */
-var RENDER = { today: renderToday, checklist: renderChecklist, travel: renderTravel, packing: renderPacking, info: renderInfo };
-var NAMES = { today: 'Today', checklist: 'Checklist', travel: 'Travel day', packing: 'Packing', info: 'Info' };
+var RENDER = { home: renderHome, plan: renderPlan, packing: renderPacking, explore: renderExplore, info: renderInfo };
+var NAMES = { home: 'St Lucia', plan: 'Plan', packing: 'Packing', explore: 'Explore', info: 'Info' };
 function render(keepScroll) {
-  if (!RENDER[S.tab]) S.tab = 'today';
+  if (!RENDER[S.tab]) S.tab = 'home';
   var y = window.scrollY;
   view.innerHTML = RENDER[S.tab]();
-  document.title = S.tab === 'today' ? 'St Lucia Trip' : NAMES[S.tab] + ' – St Lucia Trip';
+  document.body.classList.toggle('home', S.tab === 'home');
+  document.getElementById('ttl').textContent = NAMES[S.tab];
+  document.title = S.tab === 'home' ? 'St Lucia Trip' : NAMES[S.tab] + ' · St Lucia Trip';
   Array.prototype.forEach.call(document.querySelectorAll('.tabbar [data-tab]'), function (b) {
     if (b.getAttribute('data-tab') === S.tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
   });
-  if (S.tab === 'info') convert('gbp', true);
+  if (S.tab === 'home') fetchWx(false);
   window.scrollTo(0, keepScroll ? y : 0);
+  if (typeof onScroll === 'function') onScroll();
 }
-function go(tab) { S.tab = tab; save(); render(false); }
+function go(tab, jump) {
+  S.tab = tab; saveUI(); render(false);
+  if (jump) setTimeout(function () { var el = document.getElementById(jump); if (el) el.scrollIntoView({ block: 'start' }); window.scrollBy(0, -60); }, 0);
+}
 
 var toastTimer;
-function toast(msg) { var t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove('show'); }, 1600); }
+function toast(msg) { var t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove('show'); }, 1800); }
+function copyText(v, msg) {
+  var done = function () { toast(msg || 'Copied'); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(v).then(done, function () { fallbackCopy(v); done(); });
+  else { fallbackCopy(v); done(); }
+}
+function fallbackCopy(v) { var ta = document.createElement('textarea'); ta.value = v; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta); }
 
 document.addEventListener('click', function (e) {
-  var el = e.target.closest('[data-tab],[data-tick],[data-more],[data-group],[data-pack],[data-trip],[data-open-trip],[data-jump],[data-copy],[data-reset]');
+  var el = e.target.closest('[data-tab],[data-tick],[data-more],[data-group],[data-plan],[data-who],[data-open-plan],[data-go-plan],[data-go-info],[data-go-explore],[data-jump],[data-copy],[data-untick],[data-del],[data-edit],[data-restore],[data-fav],[data-money],[data-close-money],[data-quick],[data-newcode],[data-sharecode],[data-copycode],[data-leavecode]');
   if (!el) return;
   var a;
   if ((a = el.getAttribute('data-tab'))) { go(a); return; }
-  if ((a = el.getAttribute('data-tick'))) {
-    if (S.ticks[a]) delete S.ticks[a]; else S.ticks[a] = true;
-    save(); render(true); return;
-  }
+  if ((a = el.getAttribute('data-tick'))) { write('/ticks/' + a, D.ticks[a] ? null : true); render(true); return; }
+  if ((a = el.getAttribute('data-fav'))) { write('/ticks/fav-' + a, D.ticks['fav-' + a] ? null : true); render(true); return; }
   if ((a = el.getAttribute('data-more'))) {
-    S.open[a] = !S.open[a]; save();
+    S.open[a] = !S.open[a]; saveUI();
     el.setAttribute('aria-expanded', String(!!S.open[a]));
     var d = document.getElementById('d-' + a); if (d) d.hidden = !S.open[a];
     return;
   }
-  if ((a = el.getAttribute('data-group'))) {
-    var expanded = el.getAttribute('aria-expanded') === 'true';
-    S.open['grp-' + a] = !expanded; save(); render(true); return;
+  if ((a = el.getAttribute('data-group'))) { S.open['grp-' + a] = el.getAttribute('aria-expanded') !== 'true'; saveUI(); render(true); return; }
+  if ((a = el.getAttribute('data-plan'))) { S.plan = a; saveUI(); render(true); return; }
+  if ((a = el.getAttribute('data-who'))) { S.who = a; saveUI(); render(true); return; }
+  if ((a = el.getAttribute('data-open-plan')) || (a = el.getAttribute('data-go-plan'))) { S.plan = a; go('plan'); return; }
+  if ((a = el.getAttribute('data-go-info'))) { go('info', a); return; }
+  if ((a = el.getAttribute('data-go-explore'))) { go('explore', a); return; }
+  if ((a = el.getAttribute('data-jump'))) { var t = document.getElementById(a); if (t) { t.scrollIntoView({ block: 'start' }); window.scrollBy(0, -60); } return; }
+  if ((a = el.getAttribute('data-copy'))) { var v = D.refs[a] || ''; if (v) copyText(v, 'Copied ' + v); return; }
+  if (el.hasAttribute('data-edit')) { S.packEdit = !S.packEdit; saveUI(); render(true); return; }
+  if ((a = el.getAttribute('data-del'))) {
+    if (D.adds[a]) write('/adds/' + a, null); else write('/hidden/' + a, true);
+    if (D.ticks[a]) write('/ticks/' + a, null);
+    render(true); toast('Removed'); return;
   }
-  if ((a = el.getAttribute('data-pack'))) { S.pack = a; save(); render(true); return; }
-  if ((a = el.getAttribute('data-trip'))) { S.trip = a; save(); render(true); return; }
-  if ((a = el.getAttribute('data-open-trip'))) { S.trip = a; go('travel'); return; }
-  if ((a = el.getAttribute('data-jump'))) {
-    var target = document.getElementById(a);
-    if (target) target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+  if (el.hasAttribute('data-restore')) { Object.keys(D.hidden).forEach(function (id) { write('/hidden/' + id, null); }); render(true); toast('Restored'); return; }
+  if ((a = el.getAttribute('data-untick'))) {
+    var p = PACK[a]; if (!p || !window.confirm('Untick everything on ' + p.name + '’s list?')) return;
+    p.secs.forEach(function (s) { packItems(a, s.id).forEach(function (i) { if (D.ticks[i.id]) write('/ticks/' + i.id, null); }); });
+    render(true); toast(p.name + '’s list unticked'); return;
+  }
+  if (el.hasAttribute('data-money')) { openMoney(); return; }
+  if (el.hasAttribute('data-close-money')) { closeMoney(); return; }
+  if ((a = el.getAttribute('data-quick'))) { document.getElementById('cv-xcd').value = a; convert('xcd'); return; }
+  if (el.hasAttribute('data-newcode')) { setCode(newCode()); toast('Trip code created'); return; }
+  if (el.hasAttribute('data-copycode')) { copyText(CODE, 'Code copied'); return; }
+  if (el.hasAttribute('data-sharecode')) {
+    var msg = 'Our St Lucia app trip code: ' + CODE + '\nOpen the app, go to Info, then Sharing, and enter it to link your phone.\n' + location.origin + location.pathname;
+    if (navigator.share) navigator.share({ text: msg }).catch(function () {}); else copyText(msg, 'Copied: paste it in a message');
     return;
   }
-  if ((a = el.getAttribute('data-copy'))) {
-    var v = S.refs[a] || ''; if (!v) return;
-    var done = function () { toast('Copied ' + v); };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(v).then(done, function () { fallbackCopy(v); done(); });
-    else { fallbackCopy(v); done(); }
+  if (el.hasAttribute('data-leavecode')) { if (window.confirm('Unlink this phone? Ticks and bookings stay on this phone, but stop syncing.')) { CODE = ''; store(KEY_CODE, ''); Q = []; store(KEY_Q, Q); if (es) { es.close(); es = null; } syncState = 'off'; render(true); } return; }
+});
+
+document.addEventListener('submit', function (e) {
+  var f = e.target, a;
+  e.preventDefault();
+  if ((a = f.getAttribute('data-add'))) {
+    var inp = f.querySelector('input'), t = inp.value.trim(); if (!t) return;
+    var parts = a.split(':'), id = 'a' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    write('/adds/' + id, { who: parts[0], sec: parts[1], t: t.slice(0, 140), ts: Date.now() });
+    inp.value = ''; inp.blur(); render(true); toast('Added');
     return;
   }
-  if ((a = el.getAttribute('data-reset'))) {
-    var list = PACK.filter(function (p) { return p.id === a; })[0]; if (!list) return;
-    if (!window.confirm('Untick everything in ' + list.name + '?')) return;
-    list.items.forEach(function (i) { delete S.ticks[i[0]]; }); save(); render(true); toast(list.name + ' unticked');
+  if (f.hasAttribute('data-joincode')) {
+    var c = normCode(f.querySelector('input').value);
+    if (!codeOk(c)) { toast('That code looks too short'); return; }
+    setCode(c); toast('Linked. Syncing…');
   }
 });
 
-function fallbackCopy(v) {
-  var ta = document.createElement('textarea'); ta.value = v; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
-  document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta);
-}
-
-var refTimer;
+var refTimers = {};
 document.addEventListener('input', function (e) {
   var el = e.target, k;
   if ((k = el.getAttribute('data-ref'))) {
-    S.refs[k] = el.value.trim();
-    var btn = el.parentNode.querySelector('[data-copy]'); if (btn) btn.disabled = !S.refs[k];
-    clearTimeout(refTimer); refTimer = setTimeout(save, 250); return;
+    var v = el.value.trim();
+    var btn = el.parentNode.querySelector('[data-copy]'); if (btn) btn.disabled = !v;
+    clearTimeout(refTimers[k]); refTimers[k] = setTimeout(function () { write('/refs/' + k, v ? v.slice(0, 120) : null); }, 500);
+    return;
   }
   if ((k = el.getAttribute('data-cv'))) { convert(k); return; }
-  if (el.hasAttribute('data-rate')) {
-    var r = parseFloat(el.value.replace(',', '.'));
-    if (r > 0 && r < 10) { S.rate = r; save(); convert('gbp'); }
-  }
+  if (el.hasAttribute('data-rate')) { var r = parseFloat(el.value.replace(',', '.')); if (r > 0 && r < 10) { S.rate = r; S.rateManual = true; saveUI(); convert('xcd'); rateNote(); } }
 });
+document.addEventListener('focusout', function (e) { if (e.target.getAttribute && e.target.getAttribute('data-ref')) setTimeout(function () { if (!document.activeElement || document.activeElement.tagName !== 'INPUT') scheduleRender(); }, 600); });
 
+/* ---------- money ---------- */
+var FX = load(KEY_FX, null);
+function rate() { if (S.rateManual && S.rate > 0) return S.rate; if (FX && FX.usd > 0) return FX.usd; return S.rate > 0 ? S.rate : 1.30; }
+function rateNote() {
+  var n = document.getElementById('rate-note'); if (!n) return;
+  n.textContent = S.rateManual ? '(set by you)' : (FX ? '(updated ' + new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short' }).format(new Date(FX.at)) + ')' : '(approximate)');
+}
+function fetchFx() {
+  if (FX && Date.now() - FX.at < 6 * 36e5) return;
+  fetch('https://open.er-api.com/v6/latest/GBP').then(function (r) { return r.ok ? r.json() : Promise.reject(); }).then(function (j) {
+    if (j && j.rates && j.rates.USD > 0) { FX = { at: Date.now(), usd: Math.round(j.rates.USD * 1000) / 1000 }; store(KEY_FX, FX); var ri = document.getElementById('cv-rate'); if (ri && !S.rateManual) ri.value = FX.usd; rateNote(); convert('xcd'); }
+  }).catch(function () {});
+}
+function openMoney() {
+  document.getElementById('money').classList.add('open'); document.getElementById('sheet-bg').classList.add('open');
+  var ri = document.getElementById('cv-rate'); ri.value = rate(); rateNote();
+  var x = document.getElementById('cv-xcd'); if (!x.value) x.value = '20'; convert('xcd');
+  fetchFx();
+}
+function closeMoney() { document.getElementById('money').classList.remove('open'); document.getElementById('sheet-bg').classList.remove('open'); }
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMoney(); });
 function num(v) { return parseFloat(String(v).replace(/[^0-9.,]/g, '').replace(',', '.')); }
 function fmt(v) { return (Math.round(v * 100) / 100).toFixed(2).replace(/\.00$/, ''); }
-function convert(from, init) {
+function convert(from) {
   var g = document.getElementById('cv-gbp'), u = document.getElementById('cv-usd'), x = document.getElementById('cv-xcd');
-  if (!g) return;
-  if (init && !g.value) g.value = '10';
-  var r = S.rate > 0 ? S.rate : 1.3, gbp;
+  var r = rate(), gbp;
   if (from === 'gbp') gbp = num(g.value); else if (from === 'usd') gbp = num(u.value) / r; else gbp = num(x.value) / 2.7 / r;
   if (isNaN(gbp)) { if (from !== 'gbp') g.value = ''; if (from !== 'usd') u.value = ''; if (from !== 'xcd') x.value = ''; return; }
   if (from !== 'gbp') g.value = fmt(gbp);
@@ -792,26 +1148,36 @@ function convert(from, init) {
   if (from !== 'xcd') x.value = fmt(gbp * r * 2.7);
 }
 
-function tickClock() {
-  if (S.tab !== 'today') return;
-  var n = now(), uk = document.getElementById('clk-uk'), slu = document.getElementById('clk-slu'), hc = document.getElementById('hero-count');
-  if (uk) uk.textContent = hhmm(n, UK_TZ);
-  if (slu) slu.textContent = hhmm(n, SLU_TZ);
-  if (hc) hc.innerHTML = heroInner();
+/* ---------- ticking ---------- */
+function tick() {
+  if (S.tab !== 'home' || document.hidden) return;
+  var n = now(), c = countState(n), el;
+  if (!c.word) {
+    var s = Math.floor(Math.max(0, c.to - n.getTime()) / 1000);
+    var vals = { 'cd-d': String(Math.floor(s / 86400)), 'cd-h': pad(Math.floor(s % 86400 / 3600)), 'cd-m': pad(Math.floor(s % 3600 / 60)), 'cd-s': pad(s % 60) };
+    if (!document.getElementById('cd-d')) { el = document.getElementById('count'); if (el) el.innerHTML = countHTML(); }
+    for (var id in vals) { el = document.getElementById(id); if (el && el.textContent !== vals[id]) el.textContent = vals[id]; }
+  } else if (document.getElementById('cd-d')) { el = document.getElementById('count'); if (el) el.innerHTML = countHTML(); }
+  el = document.getElementById('clk-uk'); if (el) el.textContent = hhmm(n, UK_TZ);
+  el = document.getElementById('clk-slu'); if (el) el.textContent = hhmm(n, SLU_TZ);
 }
-setInterval(tickClock, 15000);
-document.addEventListener('visibilitychange', function () { if (!document.hidden) { if (S.tab === 'today') render(true); } });
+setInterval(tick, 1000);
+function onScroll() { document.body.classList.toggle('scrolled', window.scrollY > 56); }
+window.addEventListener('scroll', onScroll, { passive: true });
+setInterval(function () { if (S.tab === 'home') fetchWx(false); }, 5 * 60e3);
+document.addEventListener('visibilitychange', function () { if (!document.hidden) { if (S.tab === 'home') { tick(); fetchWx(false); } flush(); if (SYNC_DB && CODE && (!es || es.readyState === 2)) startSync(); } });
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
     navigator.serviceWorker.register('sw.js').then(function () { return navigator.serviceWorker.ready; }).then(function () {
-      swReady = true;
-      var on = document.getElementById('offline-note'); if (on) on.innerHTML = offlineNote();
+      swReady = true; var on = document.getElementById('offline-note'); if (on) on.innerHTML = offlineNote();
     }).catch(function () {});
   });
 }
 
 render(false);
+startSync();
+flush();
 })();
 </script>
 </body>

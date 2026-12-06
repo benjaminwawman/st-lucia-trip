@@ -1,6 +1,6 @@
 /* Offline support for the St Lucia Trip app.
    Bump CACHE_VERSION after any change so installed phones pick it up. */
-const CACHE_VERSION = 'stlucia-v1';
+const CACHE_VERSION = 'stlucia-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -9,7 +9,8 @@ const ASSETS = [
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
-  './icons/apple-touch-icon.png'
+  './icons/apple-touch-icon.png',
+  './img/piton.jpg'
 ];
 
 self.addEventListener('install', (event) => {

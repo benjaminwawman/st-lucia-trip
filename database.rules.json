@@ -1,0 +1,17 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "trips": {
+      "$code": {
+        ".read": "$code.length >= 24",
+        ".write": "$code.length >= 24",
+        "ticks":  { "$id": { ".validate": "newData.isBoolean()" } },
+        "hidden": { "$id": { ".validate": "newData.isBoolean()" } },
+        "refs":   { "$k":  { ".validate": "newData.isString() && newData.val().length <= 120" } },
+        "adds":   { "$id": { ".validate": "newData.hasChildren(['who', 'sec', 't']) && newData.child('t').isString() && newData.child('t').val().length <= 140" } },
+        "$other": { ".validate": false }
+      }
+    }
+  }
+}

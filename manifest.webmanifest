@@ -1,13 +1,13 @@
 {
   "name": "St Lucia Trip",
   "short_name": "St Lucia",
-  "description": "Checklists, travel-day plan, packing list and key info for St Lucia, 14 to 23 December 2026. Works offline.",
+  "description": "Countdown, live weather, checklists, travel-day plan, shared packing lists and island guide for St Lucia, 14 to 23 December 2026. Works offline.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#EEF8FC",
-  "theme_color": "#64CCF5",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
